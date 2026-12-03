@@ -4,6 +4,7 @@
  * ============================================================================ */
 
 const ALL_SCREENS = [
+    'screen-login',
     'screen-home',
     'screen-mode',
     'screen-game',
@@ -56,6 +57,18 @@ let kbCurrentWord = 'สามัคคีเภทคำฉันท์';
 let lbCurrentPeriod = 'all';
 let profileCurrentTab = 'stats';
 let roomChannel = null;
+let loginSelectedAvatarId = 'sage';
+
+const LITERARY_PRESET_NAMES = [
+    'ปราชญ์เวสาลี',
+    'กุนซือวัสสการ',
+    'เมธีคำฉันท์',
+    'ศิษย์ชิตบุรทัต',
+    'ผู้พิทักษ์วัชชี',
+    'กวีกรุงราชคฤห์',
+    'จอมยุทธ์ครุลหุ',
+    'นักปราชญ์มคธ'
+];
 
 /* ---------------- Seeded RNG for Room Code Matches ---------------- */
 function hashRoomSeed(str) {
@@ -94,7 +107,151 @@ window.addEventListener('DOMContentLoaded', () => {
     initRoomChannel();
     populateKnowledgeControls();
     refreshAllUI();
+    initLoginScreen(false);
 });
+
+/* ---------------- Login / Onboarding Screen ---------------- */
+function openLoginScreen() {
+    AudioEngine.playSFX('click');
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+        gameState.isPlaying = false;
+    }
+    ALL_SCREENS.forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('screen-login').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    initLoginScreen(true);
+}
+
+function initLoginScreen(isManualSwitch = false) {
+    const s = StorageManager.state;
+    const lv = getLevelInfo(s.exp);
+    loginSelectedAvatarId = s.avatarId || 'sage';
+
+    const nameInput = document.getElementById('login-name-input');
+    const returningBanner = document.getElementById('login-returning-banner');
+    const errMsg = document.getElementById('login-error-msg');
+    errMsg.classList.add('hidden');
+
+    const hasExistingProfile = s.accountType === 'registered' || (s.name && s.name !== 'ผู้เล่น');
+    if (hasExistingProfile) {
+        returningBanner.classList.remove('hidden');
+        document.getElementById('login-returning-name').textContent = s.name;
+        document.getElementById('login-returning-lv').textContent = lv.level;
+        document.getElementById('login-returning-best').textContent = s.bestScore;
+        nameInput.value = s.name;
+    } else {
+        returningBanner.classList.add('hidden');
+        nameInput.value = isManualSwitch && s.name !== 'ผู้เล่น' ? s.name : '';
+    }
+
+    onLoginNameInput();
+    renderLoginAvatarPicker();
+    setTimeout(() => nameInput.focus(), 60);
+}
+
+function onLoginNameInput() {
+    const input = document.getElementById('login-name-input');
+    const countEl = document.getElementById('login-char-count');
+    const errMsg = document.getElementById('login-error-msg');
+    countEl.textContent = `${input.value.length}/16`;
+    if (input.value.trim().length > 0) {
+        errMsg.classList.add('hidden');
+        input.classList.remove('border-rose-500');
+    }
+}
+
+function renderLoginAvatarPicker() {
+    const grid = document.getElementById('login-avatar-grid');
+    grid.innerHTML = '';
+
+    PLAYER_AVATARS.forEach(av => {
+        const active = av.id === loginSelectedAvatarId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-2 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 cursor-pointer transition-all ${active
+                ? 'border-amber-400 bg-purple-900/60 scale-[1.03] shadow-md shadow-amber-500/20'
+                : 'border-purple-500/25 bg-[#120724]/80 opacity-75 hover:opacity-100'
+            }`;
+        btn.innerHTML = `
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${av.bg} flex items-center justify-center text-white text-sm">
+                <i class="fa-solid ${av.icon}"></i>
+            </span>
+            <span class="text-[10px] font-semibold text-purple-100 truncate w-full text-center">${escapeHtml(av.label)}</span>
+        `;
+        btn.addEventListener('click', () => {
+            AudioEngine.playSFX('click');
+            loginSelectedAvatarId = av.id;
+            renderLoginAvatarPicker();
+        });
+        grid.appendChild(btn);
+    });
+
+    const selected = PLAYER_AVATARS.find(a => a.id === loginSelectedAvatarId) || PLAYER_AVATARS[0];
+    const preview = document.getElementById('login-avatar-preview');
+    preview.className = `w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br ${selected.bg} flex items-center justify-center text-3xl sm:text-4xl text-white border-2 border-amber-400 shadow-lg shadow-amber-500/20 transition-all duration-200`;
+    preview.innerHTML = `<i class="fa-solid ${selected.icon}"></i>`;
+    document.getElementById('login-avatar-role-badge').textContent = selected.label;
+}
+
+function fillRandomLiteraryName() {
+    AudioEngine.playSFX('click');
+    const input = document.getElementById('login-name-input');
+    const current = input.value.trim();
+    const pool = LITERARY_PRESET_NAMES.filter(n => n !== current);
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    input.value = chosen;
+    onLoginNameInput();
+}
+
+function submitLoginForm(e) {
+    e.preventDefault();
+    const input = document.getElementById('login-name-input');
+    const errMsg = document.getElementById('login-error-msg');
+    const rawName = input.value.trim();
+
+    if (!rawName) {
+        AudioEngine.playSFX('wrong');
+        errMsg.classList.remove('hidden');
+        input.classList.add('border-rose-500', 'animate-shake');
+        setTimeout(() => input.classList.remove('animate-shake'), 420);
+        input.focus();
+        return;
+    }
+
+    const s = StorageManager.state;
+    const isNewName = s.name !== rawName;
+    if (isNewName && s.accountType === 'registered') {
+        s.playerId = 'p_' + Math.random().toString(36).slice(2, 10);
+    }
+
+    s.name = rawName;
+    s.avatarId = loginSelectedAvatarId;
+    s.accountType = 'registered';
+    StorageManager.saveState();
+    StorageManager.syncProfileToSupabase().catch(() => { });
+
+    AudioEngine.playSFX('correct');
+    ParticleFX.burstCenter(['#FDE047', '#F59E0B', '#A855F7'], 24);
+    showScreen('screen-home');
+    showToast('ยินดีต้อนรับ!', `พร้อมประลองปัญญาแล้ว คุณ${rawName}`, 'emerald');
+}
+
+function continueAsExistingPlayer() {
+    AudioEngine.playSFX('click');
+    showScreen('screen-home');
+    showToast('ยินดีต้อนรับกลับ!', `สวัสดีคุณ${StorageManager.state.name}`, 'emerald');
+}
+
+function enterAsGuest() {
+    AudioEngine.playSFX('click');
+    const s = StorageManager.state;
+    if (!s.name) s.name = 'ผู้เล่น';
+    s.avatarId = loginSelectedAvatarId;
+    StorageManager.saveState();
+    showScreen('screen-home');
+}
 
 function initRoomChannel() {
     if ('BroadcastChannel' in window) {
@@ -426,7 +583,7 @@ function startGame(customReviewQueue = null) {
         roomBadge.classList.add('hidden');
     }
 
-    // Pause button visibility (useful in Practice, Review, and Single-Player)
+    // Pause button visibility
     const pauseBtn = document.getElementById('btn-pause-game');
     pauseBtn.classList.toggle('hidden', isLocalVersus);
 
@@ -446,7 +603,6 @@ function startGame(customReviewQueue = null) {
         document.getElementById('hud-player-name').textContent = StorageManager.state.name;
     }
 
-    // Reset feedback UI
     resetFeedbackUI();
     document.getElementById('modal-pause').classList.add('hidden');
 
@@ -629,7 +785,6 @@ function setupQuestion() {
         ? 'text-2xl min-[400px]:text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-wide drop-shadow-md animate-word-slide break-words leading-snug'
         : 'text-3xl min-[400px]:text-4xl sm:text-5xl font-extrabold text-white tracking-wide drop-shadow-md animate-word-slide break-words leading-snug';
 
-    // Reset 3-Tier Hints for this question
     gameState.hintTier = 0;
     const hintBtn = document.getElementById('btn-progressive-hint');
     hintBtn.disabled = false;
@@ -639,13 +794,11 @@ function setupQuestion() {
     hintBox.classList.add('hidden');
     hintBox.innerHTML = '';
 
-    // Progress counter
     const counterEl = document.getElementById('game-progress-counter');
     counterEl.textContent = gameConfig.mode === 'review'
         ? `ข้อที่ ${gameState.reviewIndex + 1} / ${gameState.reviewQueue.length}`
         : `เชื่อมแล้ว ${gameState.correctCount} คำ`;
 
-    // Pick verified target word for hints & wrong-answer explanation
     const neighbors = Array.from(WORD_GRAPH[word] || []);
     if (gameConfig.mode === 'review') {
         gameState.currentTargetWord = gameState.reviewQueue[gameState.reviewIndex].expectedWord;
@@ -758,7 +911,6 @@ function resolveVerifiedWord(typed) {
     const clean = typed.trim();
     if (WORD_DATA[clean]) return clean;
 
-    // Match verified aliases only (never fabricate connections)
     const lower = clean.toLowerCase();
     for (const word of ALL_WORDS) {
         const aliases = WORD_DATA[word].aliases || [];
@@ -792,7 +944,6 @@ function requestProgressiveHint() {
         if (gameConfig.difficulty === 'hard' && gameConfig.mode !== 'review') {
             lines.push(`<div><strong class="text-emerald-300">คำใบ้ระดับ 3 (ตัวอักษร):</strong> ขึ้นต้นด้วย “${escapeHtml(target.slice(0, 3))}...” (ความยาว ${target.length} ตัวอักษร)</div>`);
         } else {
-            // Eliminate 2 wrong choice buttons
             const btns = Array.from(document.querySelectorAll('#choices-grid button'));
             let removed = 0;
             for (const b of btns) {
@@ -838,7 +989,6 @@ function handleCorrectOutcome(chosenWord, btnEl) {
     const points = 10 + comboBonus;
     gameState.score += points;
 
-    // Sound & Particles
     if (gameState.combo >= 3) {
         AudioEngine.playSFX('combo', gameState.combo);
         ParticleFX.burstCenter(['#FDE047', '#F59E0B', '#34D399', '#A855F7'], 24);
@@ -852,7 +1002,6 @@ function handleCorrectOutcome(chosenWord, btnEl) {
         StorageManager.markWrongWordReviewed(prevWord, chosenWord, true);
     }
 
-    // Broadcast room update
     if (roomChannel && gameConfig.roomCode) {
         roomChannel.postMessage({
             type: 'score_update',
@@ -864,7 +1013,6 @@ function handleCorrectOutcome(chosenWord, btnEl) {
         });
     }
 
-    // Versus turn update
     const isLocalVersus = gameConfig.mode === 'versus' && gameConfig.versusType === 'local';
     if (isLocalVersus) {
         if (gameState.versus.turn === 1) {
@@ -876,7 +1024,6 @@ function handleCorrectOutcome(chosenWord, btnEl) {
         }
     }
 
-    // Show explanation
     showRichFeedback(
         `ถูกต้อง! +${points} คะแนน`,
         `<strong>ความเชื่อมโยง:</strong> ${escapeHtml(explanation)}`,
@@ -903,7 +1050,6 @@ function handleCorrectOutcome(chosenWord, btnEl) {
             gameState.wordChain.push(chosenWord);
         }
 
-        // Reset per-question timer on Medium/Hard
         if (gameConfig.mode !== 'timed' && gameConfig.mode !== 'review') {
             if (gameConfig.difficulty === 'medium') gameState.timeLeft = 10;
             if (gameConfig.difficulty === 'hard') gameState.timeLeft = 8;
@@ -930,7 +1076,6 @@ function handleWrongOutcome(btnEl, headlineMsg) {
     const explanation = PAIR_EXPLANATIONS[getPairKey(promptWord, correctAnswer)] || WORD_DATA[correctAnswer].shortDesc;
     const trivia = WORD_DATA[correctAnswer].contextDetail;
 
-    // Highlight wrong choice & reveal correct choice
     if (btnEl) {
         btnEl.classList.remove('btn-royal');
         btnEl.classList.add('bg-rose-600', 'animate-shake');
@@ -946,7 +1091,6 @@ function handleWrongOutcome(btnEl, headlineMsg) {
     promptCard.classList.add('animate-shake');
     setTimeout(() => promptCard.classList.remove('animate-shake'), 420);
 
-    // Save to Wrong Answer Review database
     StorageManager.recordWrongWord(promptWord, correctAnswer, explanation);
     gameState.roundWrongItems.push({ promptWord, expectedWord: correctAnswer, explanation });
 
@@ -1005,7 +1149,6 @@ function handleWrongOutcome(btnEl, headlineMsg) {
             resetFeedbackUI();
             setupQuestion();
         } else {
-            // Reset per-question timer and regenerate fresh options so player isn't stuck
             if (gameConfig.mode !== 'timed') {
                 if (gameConfig.difficulty === 'medium') gameState.timeLeft = 10;
                 if (gameConfig.difficulty === 'hard') gameState.timeLeft = 8;
@@ -1093,7 +1236,6 @@ function endGame() {
         showToast(`ปลดล็อก: ${ach.title}`, `+${ach.rewardExp} EXP • +${ach.rewardCoins} เหรียญ`, 'gold');
     });
 
-    // Populate Summary Screen
     document.getElementById('summary-subtitle').textContent =
         `${getModeLabel(gameConfig.mode)} • ระดับ${getDiffLabel(gameConfig.difficulty)}${gameConfig.roomCode ? ` (ห้อง ${gameConfig.roomCode})` : ''}`;
 
@@ -1113,7 +1255,6 @@ function endGame() {
         lvBadge.classList.add('hidden');
     }
 
-    // Versus Winner Banner
     const vsWinner = document.getElementById('summary-versus-winner');
     if (isLocalVersus) {
         const v = gameState.versus;
@@ -1133,7 +1274,6 @@ function endGame() {
         vsWinner.classList.add('hidden');
     }
 
-    // Achievements unlocked in this match
     const achBox = document.getElementById('summary-achievements-box');
     const achList = document.getElementById('summary-achievements-list');
     if (rewards.newlyUnlocked.length > 0) {
@@ -1148,7 +1288,6 @@ function endGame() {
         achBox.classList.add('hidden');
     }
 
-    // Word Chain Recap (clickable chips)
     document.getElementById('summary-chain-count').textContent = gameState.wordChain.length;
     const chainList = document.getElementById('summary-chain-list');
     chainList.innerHTML = '';
@@ -1163,7 +1302,6 @@ function endGame() {
         chainList.appendChild(chip);
     });
 
-    // Show Review Mistakes button if any mistakes occurred
     document.getElementById('btn-summary-review').classList.toggle('hidden', gameState.roundWrongItems.length === 0);
 
     ALL_SCREENS.forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -1173,7 +1311,6 @@ function endGame() {
 
 /* ---------------- Knowledge Bank & Graph Screen ---------------- */
 function populateKnowledgeControls() {
-    // Category Filter Chips
     const filtersEl = document.getElementById('kb-category-filters');
     filtersEl.innerHTML = '';
 
@@ -1201,7 +1338,6 @@ function populateKnowledgeControls() {
         filtersEl.appendChild(btn);
     });
 
-    // Graph Select Dropdown
     const selectEl = document.getElementById('kg-category-select');
     Object.keys(LITERARY_CATEGORIES).forEach(cat => {
         const opt = document.createElement('option');
@@ -1249,7 +1385,6 @@ function renderKnowledgeBank() {
     const query = (document.getElementById('kb-search-input').value || '').trim().toLowerCase();
     const favs = StorageManager.state.favorites;
 
-    // Highlight active filter chip
     document.querySelectorAll('.kb-cat-chip').forEach(btn => {
         const active = btn.dataset.cat === kbSelectedCategory;
         btn.className = active
@@ -1483,7 +1618,6 @@ function renderReviewList() {
 function startReviewPractice() {
     const items = StorageManager.state.wrongWords;
     if (items.length === 0) return;
-    // Prioritize unmastered items first
     const sorted = [...items].sort((a, b) => a.masteredCount - b.masteredCount).slice(0, 12);
     startGame(sorted);
 }
@@ -1540,7 +1674,7 @@ function saveProfileDetails() {
     StorageManager.state.name = name;
     StorageManager.state.accountType = 'registered';
     StorageManager.saveState();
-    StorageManager.syncProfileToSupabase().catch(() => {});
+    StorageManager.syncProfileToSupabase().catch(() => { });
     renderProfileHeader();
     refreshAllUI();
     showToast('บันทึกโปรไฟล์แล้ว', `ยินดีต้อนรับ ${name}`, 'emerald');
@@ -1617,10 +1751,10 @@ function renderProfileQuests() {
                 </div>
                 <div class="shrink-0">
                     ${claimed
-                        ? '<span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/35">รับแล้ว</span>'
-                        : (canClaim
-                            ? '<button type="button" class="btn-claim-quest btn-gold px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">รับรางวัล</button>'
-                            : `<span class="text-xs font-bold text-purple-300/70">${pct}%</span>`)}
+                    ? '<span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/35">รับแล้ว</span>'
+                    : (canClaim
+                        ? '<button type="button" class="btn-claim-quest btn-gold px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">รับรางวัล</button>'
+                        : `<span class="text-xs font-bold text-purple-300/70">${pct}%</span>`)}
                 </div>
             `;
             const claimBtn = row.querySelector('.btn-claim-quest');

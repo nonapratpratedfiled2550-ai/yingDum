@@ -45,16 +45,20 @@ body {
     padding-right: max(0.875rem, env(safe-area-inset-right));
 }
 
-button, [role="button"], .interactive-card {
+button,
+[role="button"],
+.interactive-card {
     touch-action: manipulation;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
     user-select: text;
     -webkit-user-select: text;
 }
 
-/* Subtle Thai literary background lattice (restrained, non-distracting) */
+/* Subtle Thai literary background lattice */
 .thai-bg-ornament {
     position: fixed;
     inset: 0;
@@ -75,6 +79,153 @@ input, textarea, select {
     background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.22) 0%, rgba(245, 158, 11, 0.06) 45%, transparent 72%);
     pointer-events: none;
     z-index: 0;
+}
+
+/* ============================================================================
+ * Custom Logo Emblem Effects (กรอบแสงทอง-ม่วงหมุน + ประกายแสง + รัศมีเรืองแสง)
+ * ============================================================================ */
+.logo-emblem-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.35rem;
+    padding: 3px;
+    isolation: isolate;
+}
+
+/* วงแหวนออร่าเรืองแสงด้านหลัง */
+.logo-aura-pulse {
+    position: absolute;
+    inset: -7px;
+    border-radius: 1.65rem;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.5) 0%, rgba(168, 85, 247, 0.4) 55%, transparent 75%);
+    filter: blur(8px);
+    z-index: -2;
+    animation: logoAuraGlow 3s ease-in-out infinite alternate;
+}
+
+/* กรอบไล่เฉดสีทอง-ม่วงหมุนวนรอบรูป */
+.logo-spinning-border {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.35rem;
+    overflow: hidden;
+    z-index: -1;
+    box-shadow: 0 12px 28px rgba(15, 5, 36, 0.85);
+}
+
+.logo-spinning-border::before {
+    content: "";
+    position: absolute;
+    inset: -55%;
+    background: conic-gradient(from 0deg,
+            #FDE047,
+            #F59E0B,
+            #A855F7,
+            #6366F1,
+            #EC4899,
+            #FDE047);
+    animation: logoSpinBorder 5s linear infinite;
+}
+
+/* กรอบชั้นในสำหรับใส่รูปภาพ */
+.logo-image-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.18rem;
+    overflow: hidden;
+    background-color: #130826;
+}
+
+/* จัดตำแหน่งรูปให้โฟกัสใบหน้าชัดเจน */
+.logo-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-emblem-wrapper:hover .logo-photo {
+    transform: scale(1.09);
+}
+
+/* เงาขอบด้านในให้กลมกลืนกับธีมเกม */
+.logo-vignette {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.18rem;
+    box-shadow: inset 0 0 14px rgba(11, 6, 20, 0.65), inset 0 1px 1px rgba(253, 224, 71, 0.45);
+    pointer-events: none;
+}
+
+/* แสงประกายพาดผ่านเป็นระยะ */
+.logo-shimmer-sweep {
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(115deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.08) 35%,
+            rgba(253, 224, 71, 0.48) 50%,
+            rgba(255, 255, 255, 0.08) 65%,
+            transparent 100%);
+    transform: skewX(-22deg);
+    pointer-events: none;
+    animation: logoShimmerSweep 4.2s ease-in-out infinite;
+}
+
+/* ตราไอคอนสีทองมุมขวาล่าง */
+.logo-corner-badge {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    border-radius: 0.55rem;
+    background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);
+    color: #160A2B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65), 0 0 0 2px #130826;
+    z-index: 2;
+}
+
+@keyframes logoSpinBorder {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes logoAuraGlow {
+    0% {
+        opacity: 0.55;
+        transform: scale(0.96);
+    }
+
+    100% {
+        opacity: 0.95;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes logoShimmerSweep {
+
+    0%,
+    55% {
+        left: -130%;
+    }
+
+    100% {
+        left: 165%;
+    }
 }
 
 /* Thai corner flourish for hero / prompt cards */
@@ -99,6 +250,7 @@ input, textarea, select {
     box-shadow: 0 4px 0 #B45309, 0 10px 22px rgba(245, 158, 11, 0.28);
     transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
 }
+
 .btn-gold:active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 #B45309, 0 4px 10px rgba(245, 158, 11, 0.2);
@@ -110,6 +262,7 @@ input, textarea, select {
     box-shadow: 0 4px 0 #3B0764, 0 10px 22px rgba(109, 40, 217, 0.32);
     transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
 }
+
 .btn-violet:active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 #3B0764, 0 4px 10px rgba(109, 40, 217, 0.22);
@@ -121,6 +274,7 @@ input, textarea, select {
     box-shadow: 0 4px 0 #1E3A8A, 0 10px 20px rgba(29, 78, 216, 0.3);
     transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
 }
+
 .btn-royal:active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 #1E3A8A, 0 4px 10px rgba(29, 78, 216, 0.2);
@@ -132,6 +286,7 @@ input, textarea, select {
     color: #EDE9FE;
     transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
+
 .btn-surface:active {
     transform: scale(0.98);
 }
@@ -142,28 +297,32 @@ input, textarea, select {
         filter: brightness(1.05);
         box-shadow: 0 6px 0 #B45309, 0 14px 26px rgba(245, 158, 11, 0.38);
     }
+
     .btn-violet:hover {
         transform: translateY(-2px);
         filter: brightness(1.08);
         box-shadow: 0 6px 0 #3B0764, 0 14px 26px rgba(109, 40, 217, 0.42);
     }
+
     .btn-royal:hover {
         transform: translateY(-2px);
         filter: brightness(1.08);
         box-shadow: 0 6px 0 #1E3A8A, 0 14px 24px rgba(29, 78, 216, 0.4);
     }
+
     .btn-surface:hover {
         background: rgba(58, 31, 107, 0.95);
         border-color: rgba(245, 158, 11, 0.45);
         transform: translateY(-1px);
     }
+
     .interactive-card:hover {
         transform: translateY(-3px);
         border-color: rgba(245, 158, 11, 0.55);
     }
 }
 
-/* Title gradient with proper Thai diacritic clearance (fix for clipped ไม้เอก on 'เชื่อม') */
+/* Title gradient with proper Thai diacritic clearance */
 .title-gradient {
     display: inline-block;
     line-height: 1.45 !important;
@@ -187,16 +346,19 @@ input, textarea, select {
 .chain-scroll {
     -webkit-overflow-scrolling: touch;
 }
+
 .chain-scroll::-webkit-scrollbar,
 .custom-scroll::-webkit-scrollbar {
     width: 6px;
     height: 5px;
 }
+
 .chain-scroll::-webkit-scrollbar-track,
 .custom-scroll::-webkit-scrollbar-track {
     background: rgba(11, 6, 20, 0.5);
     border-radius: 999px;
 }
+
 .chain-scroll::-webkit-scrollbar-thumb,
 .custom-scroll::-webkit-scrollbar-thumb {
     background: rgba(139, 92, 246, 0.45);
@@ -205,53 +367,116 @@ input, textarea, select {
 
 /* Animations */
 @keyframes floatSlow {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
 }
+
 .animate-float-slow {
     animation: floatSlow 4.5s ease-in-out infinite;
 }
 
 @keyframes popIn {
-    0% { opacity: 0; transform: scale(0.95) translateY(8px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
+
 .animate-pop-in {
     animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes wordSlide {
-    0% { opacity: 0; transform: translateY(14px) scale(0.96); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
+
 .animate-word-slide {
     animation: wordSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes shakeX {
-    10%, 90% { transform: translate3d(-2px, 0, 0); }
-    20%, 80% { transform: translate3d(4px, 0, 0); }
-    30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
-    40%, 60% { transform: translate3d(5px, 0, 0); }
+
+    10%,
+    90% {
+        transform: translate3d(-2px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(4px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-5px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(5px, 0, 0);
+    }
 }
+
 .animate-shake {
     animation: shakeX 0.42s cubic-bezier(.36, .07, .19, .97) both;
 }
 
 @keyframes scoreFloat {
-    0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
-    20% { opacity: 1; transform: translate(-50%, -6px) scale(1.1); }
-    100% { opacity: 0; transform: translate(-50%, -42px) scale(0.95); }
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 10px) scale(0.8);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -6px) scale(1.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -42px) scale(0.95);
+    }
 }
+
 .animate-score-float {
     animation: scoreFloat 0.9s ease-out forwards;
 }
 
 @keyframes comboPulse {
-    0% { transform: scale(0.9); }
-    50% { transform: scale(1.14); }
-    100% { transform: scale(1); }
+    0% {
+        transform: scale(0.9);
+    }
+
+    50% {
+        transform: scale(1.14);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
+
 .animate-combo-pulse {
     animation: comboPulse 0.32s ease-out;
 }
@@ -269,6 +494,7 @@ input, textarea, select {
     touch-action: none;
     cursor: grab;
 }
+
 #kg-canvas:active {
     cursor: grabbing;
 }
