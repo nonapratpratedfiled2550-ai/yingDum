@@ -1,2059 +1,906 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>คำต้องเชื่อม - ฉบับสามัคคีเภทคำฉันท์</title>
+    <title>คำต้องเชื่อม – ฉบับสามัคคีเภทคำฉันท์</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Prompt & Kanit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Prompt', 'Kanit', 'sans-serif'],
-                    },
-                    colors: {
-                        bgDark1: '#231144',
-                        bgDark2: '#140829',
-                        cardBg: 'rgba(42, 22, 82, 0.72)',
-                        cardBorder: 'rgba(139, 92, 246, 0.25)',
-                    },
-                    animation: {
-                        'float': 'float 4s ease-in-out infinite',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'pop-in': 'popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'shake': 'shake 0.45s cubic-bezier(.36,.07,.19,.97) both',
-                        'word-slide': 'wordSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' },
-                        },
-                        popIn: {
-                            '0%': { opacity: '0', transform: 'scale(0.9) translateY(10px)' },
-                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
-                        },
-                        shake: {
-                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
-                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
-                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
-                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
-                        },
-                        wordSlide: {
-                            '0%': { opacity: '0', transform: 'translateY(16px) scale(0.95)' },
-                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' }
-                        }
                     }
                 }
             }
         }
     </script>
-
-    <style>
-        html {
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            background: radial-gradient(circle at 50% 15%, #301663 0%, #231144 45%, #140829 100%);
-            min-height: 100vh;
-            min-height: 100dvh;
-            color: #ffffff;
-            overflow-x: hidden;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .min-h-app {
-            min-height: 100vh;
-            min-height: 100dvh;
-            padding-top: max(0.75rem, env(safe-area-inset-top));
-            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-            padding-left: max(0.875rem, env(safe-area-inset-left));
-            padding-right: max(0.875rem, env(safe-area-inset-right));
-        }
-
-        button,
-        [role="button"],
-        .mode-card,
-        .diff-card {
-            touch-action: manipulation;
-        }
-
-        input,
-        textarea {
-            user-select: text;
-            -webkit-user-select: text;
-        }
-
-        /* เอฟเฟกต์แสงเรืองด้านหลังสไตล์เกมโชว์ */
-        .game-bg-glow {
-            position: fixed;
-            top: -15%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80vw;
-            height: 60vh;
-            background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.22) 0%, rgba(59, 130, 246, 0.08) 50%, transparent 75%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* การ์ดกระจกโปร่งแสง */
-        .glass-card {
-            background: rgba(39, 20, 77, 0.72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(167, 139, 250, 0.22);
-            box-shadow: 0 12px 32px rgba(10, 4, 24, 0.45);
-        }
-
-        /* ปุ่มสไตล์เกมโชว์มีมิติ */
-        .btn-gold {
-            background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
-            color: #1E1035;
-            box-shadow: 0 5px 0 #B45309, 0 10px 20px rgba(245, 158, 11, 0.35);
-            transition: all 0.15s ease;
-        }
-
-        .btn-gold:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #B45309, 0 4px 10px rgba(245, 158, 11, 0.3);
-        }
-
-        .btn-blue {
-            background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
-            color: #FFFFFF;
-            box-shadow: 0 5px 0 #1D4ED8, 0 10px 20px rgba(37, 99, 235, 0.35);
-            transition: all 0.15s ease;
-        }
-
-        .btn-blue:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #1D4ED8, 0 4px 10px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn-pink {
-            background: linear-gradient(90deg, #EC4899 0%, #D946EF 100%);
-            color: #FFFFFF;
-            box-shadow: 0 5px 0 #A21CAF, 0 10px 20px rgba(217, 70, 239, 0.35);
-            transition: all 0.15s ease;
-        }
-
-        .btn-pink:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #A21CAF, 0 4px 10px rgba(217, 70, 239, 0.3);
-        }
-
-        .btn-secondary {
-            background: rgba(58, 33, 107, 0.85);
-            border: 1px solid rgba(167, 139, 250, 0.25);
-            color: #E9D5FF;
-            transition: all 0.15s ease;
-        }
-
-        .btn-secondary:active {
-            transform: scale(0.98);
-        }
-
-        @media (hover: hover) {
-            .btn-gold:hover {
-                transform: translateY(-2px);
-                filter: brightness(1.06);
-                box-shadow: 0 7px 0 #B45309, 0 14px 24px rgba(245, 158, 11, 0.45);
-            }
-
-            .btn-blue:hover {
-                transform: translateY(-2px);
-                filter: brightness(1.08);
-                box-shadow: 0 7px 0 #1D4ED8, 0 14px 24px rgba(37, 99, 235, 0.45);
-            }
-
-            .btn-pink:hover {
-                transform: translateY(-2px);
-                filter: brightness(1.08);
-                box-shadow: 0 7px 0 #A21CAF, 0 14px 24px rgba(217, 70, 239, 0.45);
-            }
-
-            .btn-secondary:hover {
-                background: rgba(76, 44, 138, 0.95);
-                border-color: rgba(196, 181, 253, 0.5);
-                transform: translateY(-1px);
-            }
-        }
-
-        /* การ์ดคำโจทย์หลักไล่เฉดม่วง-น้ำเงิน */
-        .prompt-word-card {
-            background: linear-gradient(90deg, #7C3AED 0%, #4F46E5 50%, #2563EB 100%);
-            box-shadow: 0 14px 35px rgba(79, 70, 229, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-        }
-
-        /* ข้อความหัวเรื่องไล่สีทอง-ชมพู */
-        .title-gradient {
-            display: inline-block;
-            line-height: 1.45 !important;
-            padding-top: 0.22em;
-            padding-bottom: 0.08em;
-            background: linear-gradient(180deg, #FDE047 0%, #F59E0B 48%, #EC4899 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 12px rgba(236, 72, 153, 0.35));
-        }
-
-        /* Scrollbar สวยงามสำหรับแถบสายโซ่คำศัพท์ */
-        .chain-scroll {
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .chain-scroll::-webkit-scrollbar {
-            height: 5px;
-        }
-
-        .chain-scroll::-webkit-scrollbar-track {
-            background: rgba(20, 8, 41, 0.4);
-            border-radius: 999px;
-        }
-
-        .chain-scroll::-webkit-scrollbar-thumb {
-            background: rgba(139, 92, 246, 0.5);
-            border-radius: 999px;
-        }
-    </style>
 </head>
+<body class="antialiased selection:bg-amber-400 selection:text-purple-950">
+    <div class="thai-bg-ornament"></div>
+    <div class="ambient-glow"></div>
+    <canvas id="particle-canvas"></canvas>
 
-<body class="antialiased selection:bg-pink-500 selection:text-white">
-    <div class="game-bg-glow"></div>
+    <!-- Toast Notification Container (Achievements / Level Up / Quests) -->
+    <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- คอนเทนเนอร์หลัก -->
-    <div id="app"
-        class="relative z-10 min-h-app flex flex-col w-full max-w-3xl lg:max-w-4xl mx-auto sm:px-6 md:px-8 sm:py-6">
+    <!-- Main Responsive Shell -->
+    <div id="app" class="relative z-10 app-shell flex flex-col w-full max-w-4xl lg:max-w-5xl mx-auto sm:px-6 lg:px-8">
 
         <!-- ==================== 1. หน้าแรก (HOME SCREEN) ==================== -->
         <section id="screen-home" class="flex-1 flex flex-col justify-between animate-pop-in">
-            <!-- แถบด้านบน -->
-            <header class="flex items-center justify-between w-full gap-2">
-                <button onclick="toggleSound()" id="btn-sound-home"
-                    class="btn-secondary px-3.5 sm:px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 shadow-md">
-                    <i class="fa-solid fa-volume-high text-amber-400" id="sound-icon-home"></i>
-                    <span id="sound-text-home">เปิดเสียง</span>
-                </button>
+            <!-- Top Bar -->
+            <header class="flex items-center justify-between gap-2 w-full">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button onclick="toggleSFX()" id="btn-sfx-home" class="btn-surface px-3 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer" title="เปิด/ปิดเสียงเอฟเฟกต์">
+                        <i class="fa-solid fa-volume-high text-amber-400 sfx-icon-sync"></i>
+                        <span class="hidden min-[420px]:inline sfx-text-sync">เอฟเฟกต์</span>
+                    </button>
+                    <button onclick="toggleBGM()" id="btn-bgm-home" class="btn-surface px-3 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer" title="เปิด/ปิดเพลงพื้นหลัง">
+                        <i class="fa-solid fa-music text-purple-300 bgm-icon-sync"></i>
+                        <span class="hidden min-[420px]:inline bgm-text-sync">เพลง: ปิด</span>
+                    </button>
+                </div>
 
-                <button onclick="openModal('modal-profile')"
-                    class="btn-secondary px-3.5 sm:px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 shadow-md max-w-[55%]">
-                    <i class="fa-solid fa-user-astronaut text-pink-400 shrink-0"></i>
-                    <span id="home-player-name" class="truncate">ผู้เล่น</span>
-                    <i class="fa-solid fa-pen text-[11px] text-purple-300 opacity-75 shrink-0"></i>
+                <button onclick="openProfileScreen()" class="btn-surface px-3 sm:px-4 py-1.5 min-h-[40px] rounded-full flex items-center gap-2.5 cursor-pointer max-w-[58%]">
+                    <div id="home-avatar-badge" class="w-7 h-7 rounded-full bg-gradient-to-br from-purple-600 to-indigo-700 flex items-center justify-center text-xs text-white shrink-0 border border-amber-400/50">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="text-left min-w-0">
+                        <div id="home-player-name" class="text-xs sm:text-sm font-bold text-white truncate">ผู้เล่น</div>
+                        <div class="text-[10px] text-amber-300 font-medium leading-tight">Lv.<span id="home-player-level">1</span> • <span id="home-player-coins">0</span> เหรียญ</div>
+                    </div>
                 </button>
             </header>
 
-            <!-- เนื้อหากลางหน้าแรก -->
-            <main class="my-auto py-3 sm:py-6 md:py-8 flex flex-col items-center text-center">
-                <!-- โลโก้ไอคอนโซ่เชื่อมโยง -->
-                <div
-                    class="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-600 to-blue-500 p-0.5 shadow-lg shadow-purple-500/40 mb-2.5 sm:mb-3 animate-float">
-                    <div
-                        class="w-full h-full bg-[#241046]/80 backdrop-blur-sm rounded-2xl flex items-center justify-center relative">
-                        <i class="fa-solid fa-link text-2xl sm:text-4xl text-white"></i>
-                        <span
-                            class="absolute -bottom-1.5 -right-1.5 sm:-bottom-2 sm:-right-2 w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-amber-400 text-purple-950 flex items-center justify-center text-[10px] sm:text-xs shadow-md">
+            <!-- Hero Center -->
+            <main class="my-auto py-4 sm:py-6 flex flex-col items-center text-center">
+                <!-- Thai Literary Emblem -->
+                <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 via-purple-600 to-indigo-700 p-0.5 shadow-lg shadow-purple-900/60 mb-2.5 sm:mb-3 animate-float-slow">
+                    <div class="w-full h-full bg-[#130826] rounded-2xl flex items-center justify-center relative">
+                        <i class="fa-solid fa-link text-2xl sm:text-4xl text-amber-300"></i>
+                        <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-amber-400 text-[#160A2B] flex items-center justify-center text-[10px] sm:text-xs shadow-md">
                             <i class="fa-solid fa-scroll"></i>
                         </span>
                     </div>
                 </div>
 
-                <!-- ป้ายกำกับฉบับวรรณคดี -->
-                <div
-                    class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] sm:text-sm font-semibold mb-0.5">
+                <div class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 rounded-full bg-amber-400/12 border border-amber-400/35 text-amber-300 text-[11px] sm:text-sm font-semibold">
                     <i class="fa-solid fa-feather-pointed"></i>
-                    <span>ฉบับวรรณคดีไทย “สามัคคีเภทคำฉันท์”</span>
+                    <span>วรรณคดีไทย “สามัคคีเภทคำฉันท์”</span>
                 </div>
 
-                <!-- ชื่อเกมขนาดใหญ่ -->
-                <h1
-                    class="text-4xl min-[400px]:text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.45] title-gradient -mt-1">
+                <h1 class="text-4xl min-[400px]:text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.45] title-gradient -mt-1">
                     คำต้องเชื่อม
                 </h1>
-                <p class="text-purple-200/80 text-xs sm:text-sm font-medium tracking-wider mt-0.5">
-                    บทพระนิพนธ์คำฉันท์โดย นายชิต บุรทัต
-                </p>
-                <p class="text-amber-200/95 text-sm sm:text-lg font-medium mt-2 sm:mt-2.5">
-                    เชื่อมคำให้ถูก คิดให้ไว ใครจะเป็นผู้ชนะ!
+                <p class="text-purple-200/80 text-xs sm:text-sm font-medium tracking-wide">
+                    บทประพันธ์คำฉันท์โดย นายชิต บุรทัต • ฝึกทักษะเชื่อมโยงความรู้วรรณคดี
                 </p>
 
-                <!-- ภาพประกอบกราฟิกตัวอย่างการเชื่อมคำเรื่องสามัคคีเภทคำฉันท์ -->
-                <div class="my-4 sm:my-6 flex flex-wrap items-center justify-center gap-y-2 w-full max-w-lg px-1">
-                    <div
-                        class="px-2.5 py-1.5 min-[390px]:px-3.5 min-[390px]:py-2 sm:px-5 sm:py-2.5 rounded-full bg-gradient-to-r from-purple-700 to-indigo-700 border border-purple-400/40 shadow-lg shadow-purple-900/50 font-bold text-[11px] min-[390px]:text-xs sm:text-sm text-white whitespace-nowrap">
-                        วัสสการพราหมณ์
-                    </div>
-                    <div class="w-2.5 sm:w-7 h-1 bg-gradient-to-r from-purple-400 to-blue-400 rounded-full shrink-0">
-                    </div>
-                    <div
-                        class="px-3 py-1.5 min-[390px]:px-4 min-[390px]:py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-blue-600 to-sky-500 border border-blue-300/50 shadow-lg shadow-blue-900/50 font-bold text-[11px] min-[390px]:text-xs sm:text-sm text-white scale-105 whitespace-nowrap">
-                        แคว้นมคธ
-                    </div>
-                    <div class="w-2.5 sm:w-7 h-1 bg-gradient-to-r from-blue-400 to-pink-400 rounded-full shrink-0">
-                    </div>
-                    <div
-                        class="px-2.5 py-1.5 min-[390px]:px-3.5 min-[390px]:py-2 sm:px-5 sm:py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-fuchsia-600 border border-pink-300/50 shadow-lg shadow-pink-900/50 font-bold text-[11px] min-[390px]:text-xs sm:text-sm text-white whitespace-nowrap">
-                        พระเจ้าอชาตศัตรู
-                    </div>
+                <!-- Mini Literary Chain Preview -->
+                <div class="my-4 sm:my-5 flex flex-wrap items-center justify-center gap-y-2 w-full max-w-xl px-1">
+                    <span class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#241145] border border-purple-400/35 font-bold text-[11px] sm:text-sm text-purple-100 shadow">วัสสการพราหมณ์</span>
+                    <span class="w-3 sm:w-6 h-0.5 bg-gradient-to-r from-purple-400 to-amber-400"></span>
+                    <span class="px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#2B1454] border border-amber-400/60 font-bold text-[11px] sm:text-sm text-amber-300 shadow">แคว้นมคธ</span>
+                    <span class="w-3 sm:w-6 h-0.5 bg-gradient-to-r from-amber-400 to-pink-400"></span>
+                    <span class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#241145] border border-pink-400/40 font-bold text-[11px] sm:text-sm text-pink-200 shadow">พระเจ้าอชาตศัตรู</span>
                 </div>
 
-                <!-- ปุ่มเมนูหลัก -->
-                <div class="w-full max-w-sm sm:max-w-md flex flex-col gap-2.5 sm:gap-3.5">
-                    <button onclick="goToModeSelection()"
-                        class="btn-gold w-full py-3 sm:py-4 rounded-2xl font-bold text-lg sm:text-xl flex items-center justify-center gap-2.5 cursor-pointer">
+                <!-- Quick Player Progress Bar -->
+                <div class="w-full max-w-md thai-frame rounded-2xl p-3 sm:p-3.5 mb-4 flex items-center justify-between gap-3 text-left">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between text-xs mb-1">
+                            <span id="home-rank-title" class="font-bold text-amber-300 truncate">ศิษย์ใหม่แห่งเวสาลี</span>
+                            <span class="text-purple-200/80 shrink-0 ml-2">สูงสุด: <strong id="home-best-score" class="text-white">0</strong></span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-[#0B0614] overflow-hidden border border-purple-500/20">
+                            <div id="home-exp-bar" class="h-full bg-gradient-to-r from-violet-500 via-amber-400 to-yellow-300 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button onclick="openProfileScreen('quests')" class="btn-surface px-3 py-2 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 cursor-pointer relative">
+                        <i class="fa-solid fa-scroll text-amber-400"></i>
+                        <span>ภารกิจ</span>
+                        <span id="home-quest-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+                    </button>
+                </div>
+
+                <!-- Main Menu Buttons -->
+                <div class="w-full max-w-md flex flex-col gap-2.5 sm:gap-3">
+                    <button onclick="goToModeSelection()" class="btn-gold w-full py-3.5 sm:py-4 rounded-2xl font-bold text-lg sm:text-xl flex items-center justify-center gap-2.5 cursor-pointer">
                         <i class="fa-solid fa-play text-base"></i>
-                        <span>เริ่มเกม</span>
+                        <span>เริ่มเล่นเกม</span>
                     </button>
 
-                    <button onclick="openModal('modal-howto')"
-                        class="btn-blue w-full py-3 sm:py-3.5 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
-                        <i class="fa-solid fa-book-open"></i>
-                        <span>วิธีการเล่น</span>
-                    </button>
+                    <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                        <button onclick="openKnowledgeScreen('bank')" class="btn-violet py-3 sm:py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-book-atlas text-amber-300"></i>
+                            <span>คลังความรู้</span>
+                        </button>
+                        <button onclick="openReviewScreen()" class="btn-royal py-3 sm:py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer relative">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>ทบทวนคำผิด</span>
+                            <span id="home-wrong-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-rose-500 text-white font-extrabold">0</span>
+                        </button>
+                    </div>
 
-                    <button onclick="openLeaderboard()"
-                        class="btn-pink w-full py-3 sm:py-3.5 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
-                        <i class="fa-solid fa-trophy text-amber-200"></i>
-                        <span>จัดอันดับคะแนน</span>
-                    </button>
-
-                    <!-- ปุ่มรอง 2 ปุ่มด้านล่าง -->
-                    <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mt-0.5 sm:mt-1">
-                        <button onclick="openModal('modal-profile')"
-                            class="btn-secondary py-2.5 sm:py-3 rounded-xl font-medium text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
-                            <i class="fa-solid fa-user text-purple-300"></i>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+                        <button onclick="openLeaderboardScreen()" class="btn-surface py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]">
+                            <i class="fa-solid fa-trophy text-amber-400"></i>
+                            <span>อันดับ</span>
+                        </button>
+                        <button onclick="openProfileScreen('stats')" class="btn-surface py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]">
+                            <i class="fa-solid fa-user text-pink-400"></i>
                             <span>โปรไฟล์</span>
                         </button>
-                        <button onclick="openWordBank()"
-                            class="btn-secondary py-2.5 sm:py-3 rounded-xl font-medium text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
-                            <i class="fa-solid fa-scroll text-amber-300"></i>
-                            <span>คลังความรู้</span>
+                        <button onclick="openHowToScreen()" class="btn-surface py-2.5 sm:py-3 rounded-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]">
+                            <i class="fa-solid fa-circle-question text-sky-400"></i>
+                            <span>วิธีเล่น</span>
                         </button>
                     </div>
                 </div>
             </main>
 
-            <footer class="text-center text-[11px] sm:text-xs text-purple-300/55 pb-1 pt-2">
-                เกมวรรณคดีไทย “สามัคคีเภทคำฉันท์” • ฝึกไหวพริบและทบทวนบทเรียน
+            <footer class="text-center text-[11px] sm:text-xs text-purple-300/55 pt-2">
+                แพลตฟอร์มเกมเพื่อการศึกษาวรรณคดีไทย “สามัคคีเภทคำฉันท์” • เล่นได้ทันทีโดยไม่ต้องสมัครสมาชิก
             </footer>
         </section>
 
-        <!-- ==================== 2. หน้าเลือกโหมดการเล่น (MODE SELECTION) ==================== -->
+        <!-- ==================== 2. หน้าเลือกโหมดเกม (MODE SELECTION) ==================== -->
         <section id="screen-mode" class="hidden flex-1 flex flex-col justify-between animate-pop-in">
-            <!-- แถบด้านบน -->
-            <header class="flex items-center justify-between w-full mb-3 sm:mb-5 gap-2">
+            <header class="flex items-center justify-between gap-2 mb-3 sm:mb-5">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <button onclick="toggleSound()"
-                        class="btn-secondary w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-volume-high text-amber-400 sound-icon-sync"></i>
+                    <button onclick="toggleSFX()" class="btn-surface w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shrink-0">
+                        <i class="fa-solid fa-volume-high text-amber-400 sfx-icon-sync"></i>
                     </button>
                     <h2 class="text-lg sm:text-2xl font-bold text-white truncate">เลือกโหมดการเล่น</h2>
                 </div>
-                <button onclick="showScreen('screen-home')"
-                    class="btn-secondary px-3.5 sm:px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 sm:gap-2 cursor-pointer shrink-0">
+                <button onclick="showScreen('screen-home')" class="btn-surface px-3.5 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
                     <i class="fa-solid fa-arrow-left"></i>
-                    <span>กลับ</span>
+                    <span>หน้าแรก</span>
                 </button>
             </header>
 
-            <main class="my-auto flex flex-col gap-4 sm:gap-6">
-                <!-- การ์ดเลือกโหมด 3 แบบ -->
+            <main class="my-auto flex flex-col gap-4 sm:gap-5">
+                <!-- 3 Modes -->
                 <div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
-                        <!-- โหมด 1: ฝึกซ้อม -->
-                        <div onclick="selectMode('practice')" id="card-mode-practice"
-                            class="mode-card glass-card rounded-2xl p-3.5 sm:p-5 flex items-center text-left gap-3.5 sm:block sm:text-center cursor-pointer transition-all duration-200 border-2 border-amber-400 bg-purple-900/60 shadow-lg shadow-amber-500/15">
-                            <div
-                                class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 sm:mx-auto rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl sm:text-2xl sm:mb-3">
+                    <p class="text-xs sm:text-sm font-semibold text-amber-300 mb-2">1. รูปแบบการเล่น</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
+                        <div onclick="selectMode('practice')" id="card-mode-practice" class="interactive-card thai-frame rounded-2xl p-3.5 sm:p-5 flex items-center text-left gap-3.5 sm:block sm:text-center cursor-pointer transition-all border-2 border-amber-400">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 sm:mx-auto rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl sm:text-2xl sm:mb-3">
                                 <i class="fa-solid fa-seedling"></i>
                             </div>
                             <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-bold text-white">ฝึกซ้อม</h3>
-                                <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5 sm:mt-1">เล่นคนเดียว ไม่จำกัดเวลา
-                                </p>
+                                <h3 class="text-base sm:text-lg font-bold text-white">Practice Mode</h3>
+                                <p class="text-xs text-purple-200/80 mt-0.5">ฝึกซ้อมไม่จำกัดเวลา • หยุดพักได้</p>
                             </div>
                         </div>
 
-                        <!-- โหมด 2: จับเวลา -->
-                        <div onclick="selectMode('timed')" id="card-mode-timed"
-                            class="mode-card glass-card rounded-2xl p-3.5 sm:p-5 flex items-center text-left gap-3.5 sm:block sm:text-center cursor-pointer transition-all duration-200 border-2 border-transparent hover:border-purple-400/50">
-                            <div
-                                class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 sm:mx-auto rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl sm:text-2xl sm:mb-3">
+                        <div onclick="selectMode('timed')" id="card-mode-timed" class="interactive-card thai-frame rounded-2xl p-3.5 sm:p-5 flex items-center text-left gap-3.5 sm:block sm:text-center cursor-pointer transition-all border-2 border-transparent">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 sm:mx-auto rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl sm:text-2xl sm:mb-3">
                                 <i class="fa-solid fa-stopwatch"></i>
                             </div>
                             <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-bold text-white">จับเวลา</h3>
-                                <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5 sm:mt-1">ทำคะแนนสูงสุดใน 60
-                                    วินาที</p>
+                                <h3 class="text-base sm:text-lg font-bold text-white">Time Attack</h3>
+                                <p class="text-xs text-purple-200/80 mt-0.5">แข่ง 60 วินาที • ตัวคูณ Combo</p>
                             </div>
                         </div>
 
-                        <!-- โหมด 3: แข่งขัน -->
-                        <div onclick="selectMode('versus')" id="card-mode-versus"
-                            class="mode-card glass-card rounded-2xl p-3.5 sm:p-5 flex items-center text-left gap-3.5 sm:block sm:text-center cursor-pointer transition-all duration-200 border-2 border-transparent hover:border-purple-400/50">
-                            <div
-                                class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 sm:mx-auto rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl sm:text-2xl sm:mb-3">
+                        <div onclick="selectMode('versus')" id="card-mode-versus" class="interactive-card thai-frame rounded-2xl p-3.5 sm:p-5 flex items-center text-left gap-3.5 sm:block sm:text-center cursor-pointer transition-all border-2 border-transparent">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 sm:mx-auto rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl sm:text-2xl sm:mb-3">
                                 <i class="fa-solid fa-swords"></i>
                             </div>
                             <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-bold text-white">แข่งขัน</h3>
-                                <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5 sm:mt-1">สลับเทิร์นเล่นกับเพื่อน
-                                    2 คน</p>
+                                <h3 class="text-base sm:text-lg font-bold text-white">Multiplayer</h3>
+                                <p class="text-xs text-purple-200/80 mt-0.5">สลับเทิร์น 2 คน / ห้องรหัสแข่งขัน</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ช่องใส่ชื่อผู้เล่น 2 คน (แสดงเฉพาะโหมดแข่งขัน) -->
-                    <div id="versus-players-box" class="hidden mt-3 glass-card rounded-2xl p-3.5 sm:p-4 animate-pop-in">
-                        <p class="text-xs text-amber-300 font-medium mb-2"><i class="fa-solid fa-users mr-1"></i>
-                            ตั้งชื่อผู้เข้าแข่งขันทั้ง 2 ฝ่าย</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                            <div
-                                class="flex items-center gap-2 bg-[#1a0b36] px-3 py-2 rounded-xl border border-purple-500/30">
-                                <span
-                                    class="w-6 h-6 rounded-full bg-blue-600 text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                                <input type="text" id="input-p1-name" value="ผู้เล่น 1" maxlength="15"
-                                    class="bg-transparent text-white text-base sm:text-sm w-full focus:outline-none"
-                                    placeholder="ชื่อผู้เล่น 1">
+                    <!-- Multiplayer Options -->
+                    <div id="versus-players-box" class="hidden mt-3 thai-frame-gold rounded-2xl p-3.5 sm:p-4 animate-pop-in space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-amber-300"><i class="fa-solid fa-users mr-1"></i> ตั้งค่าการแข่งขัน 2 ผู้เล่น</span>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="setVersusType('local')" id="btn-vs-local" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-[#160A2B] cursor-pointer">เครื่องเดียวกัน</button>
+                                <button type="button" onclick="setVersusType('room')" id="btn-vs-room" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#2B1454] text-purple-200 border border-purple-500/30 cursor-pointer">ห้องรหัส (Room Code)</button>
                             </div>
-                            <div
-                                class="flex items-center gap-2 bg-[#1a0b36] px-3 py-2 rounded-xl border border-pink-500/30">
-                                <span
-                                    class="w-6 h-6 rounded-full bg-pink-600 text-xs font-bold flex items-center justify-center shrink-0">2</span>
-                                <input type="text" id="input-p2-name" value="ผู้เล่น 2" maxlength="15"
-                                    class="bg-transparent text-white text-base sm:text-sm w-full focus:outline-none"
-                                    placeholder="ชื่อผู้เล่น 2">
+                        </div>
+
+                        <div id="vs-local-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="flex items-center gap-2 bg-[#0B0614]/80 px-3 py-2 rounded-xl border border-purple-500/30">
+                                <span class="w-6 h-6 rounded-full bg-blue-600 text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                                <input type="text" id="input-p1-name" value="ผู้เล่น 1" maxlength="16" class="bg-transparent text-white text-base sm:text-sm w-full focus:outline-none" placeholder="ชื่อผู้เล่น 1">
                             </div>
+                            <div class="flex items-center gap-2 bg-[#0B0614]/80 px-3 py-2 rounded-xl border border-pink-500/30">
+                                <span class="w-6 h-6 rounded-full bg-pink-600 text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                                <input type="text" id="input-p2-name" value="ผู้เล่น 2" maxlength="16" class="bg-transparent text-white text-base sm:text-sm w-full focus:outline-none" placeholder="ชื่อผู้เล่น 2">
+                            </div>
+                        </div>
+
+                        <div id="vs-room-box" class="hidden space-y-2.5">
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="input-room-code" maxlength="10" class="flex-1 bg-[#0B0614]/80 border border-amber-400/40 rounded-xl px-3.5 py-2 text-amber-300 font-bold tracking-widest uppercase text-base sm:text-sm focus:outline-none" placeholder="กรอกรหัสห้อง เช่น SMK-4829">
+                                <button type="button" onclick="generateRoomCode()" class="btn-surface px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                                    <span>สร้างรหัสห้องใหม่</span>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-purple-200/80 leading-relaxed">
+                                <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
+                                เพื่อนที่ใช้ <strong>รหัสห้องเดียวกัน</strong> จะได้ชุดคำเริ่มต้นและลำดับโจทย์เดียวกันทุกข้อ (หากเปิดหลายแท็บบนเบราว์เซอร์เดียวกัน คะแนนจะซิงก์สดอัตโนมัติ หรือส่งรหัสท้าดวลกันข้ามเครื่องได้)
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- หัวข้อระดับความยาก -->
+                <!-- 3 Difficulties -->
                 <div>
-                    <h2 class="text-lg sm:text-2xl font-bold text-white mb-2.5 sm:mb-3">ระดับความยาก</h2>
-                    <div class="grid grid-cols-3 gap-2 sm:gap-4">
-                        <!-- ระดับ 1: ง่าย -->
-                        <div onclick="selectDifficulty('easy')" id="card-diff-easy"
-                            class="diff-card glass-card rounded-2xl p-3 sm:p-4 text-center cursor-pointer transition-all duration-200 border-2 border-amber-400 bg-purple-900/60">
+                    <p class="text-xs sm:text-sm font-semibold text-amber-300 mb-2">2. ระดับความยาก</p>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3.5">
+                        <div onclick="selectDifficulty('easy')" id="card-diff-easy" class="interactive-card thai-frame rounded-2xl p-3 sm:p-4 text-center cursor-pointer transition-all border-2 border-amber-400">
                             <h4 class="text-base sm:text-lg font-bold text-emerald-400">ง่าย</h4>
-                            <p class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5 sm:mt-1 leading-snug">ตัวเลือก 4
-                                ข้อ</p>
+                            <p class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5">ตัวเลือก 4 ข้อ</p>
                         </div>
-
-                        <!-- ระดับ 2: ปานกลาง -->
-                        <div onclick="selectDifficulty('medium')" id="card-diff-medium"
-                            class="diff-card glass-card rounded-2xl p-3 sm:p-4 text-center cursor-pointer transition-all duration-200 border-2 border-transparent hover:border-purple-400/50">
+                        <div onclick="selectDifficulty('medium')" id="card-diff-medium" class="interactive-card thai-frame rounded-2xl p-3 sm:p-4 text-center cursor-pointer transition-all border-2 border-transparent">
                             <h4 class="text-base sm:text-lg font-bold text-amber-400">ปานกลาง</h4>
-                            <p class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5 sm:mt-1 leading-snug">จำกัด 10
-                                วิ/ข้อ</p>
+                            <p class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5">จำกัด 10 วิ/ข้อ</p>
                         </div>
-
-                        <!-- ระดับ 3: ยาก -->
-                        <div onclick="selectDifficulty('hard')" id="card-diff-hard"
-                            class="diff-card glass-card rounded-2xl p-3 sm:p-4 text-center cursor-pointer transition-all duration-200 border-2 border-transparent hover:border-purple-400/50">
+                        <div onclick="selectDifficulty('hard')" id="card-diff-hard" class="interactive-card thai-frame rounded-2xl p-3 sm:p-4 text-center cursor-pointer transition-all border-2 border-transparent">
                             <h4 class="text-base sm:text-lg font-bold text-rose-400">ยาก</h4>
-                            <p class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5 sm:mt-1 leading-snug">พิมพ์เอง •
-                                8 วิ</p>
+                            <p class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5">พิมพ์คำตอบ • 8 วิ</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- แถบสรุปสถานะและปุ่มเริ่มต้น -->
-                <div class="mt-1 sm:mt-2">
-                    <div
-                        class="flex flex-wrap items-center justify-between gap-1.5 text-xs sm:text-sm text-purple-200 mb-2.5 sm:mb-3 px-1">
-                        <div class="flex items-center gap-1.5 sm:gap-2">
-                            <i class="fa-solid fa-user-astronaut text-pink-400"></i>
-                            <span id="summary-player-label" class="font-semibold text-white">ผู้เล่น</span>
-                            <span class="text-purple-400">•</span>
-                            <span id="summary-mode-desc">มี 3 โอกาส (หัวใจ 3 ดวง)</span>
+                <!-- Summary & Launch -->
+                <div class="thai-frame rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-purple-200">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-sparkles text-amber-400"></i>
+                            <span id="summary-mode-desc">ไม่จำกัดเวลา • หยุดพักได้ • 3 หัวใจ</span>
                         </div>
-                        <div class="text-amber-300 text-[11px] sm:text-xs font-medium">
-                            +10 คะแนน / คำที่เชื่อมได้
+                        <div class="text-amber-300 font-semibold text-xs">
+                            +10 คะแนน/คำ • โบนัส Combo สูงสุด +25
                         </div>
                     </div>
-
-                    <button onclick="startGame()"
-                        class="btn-gold w-full py-3.5 sm:py-4 rounded-2xl font-bold text-lg sm:text-xl flex items-center justify-center gap-2.5 cursor-pointer">
+                    <button onclick="startGame()" class="btn-gold w-full py-3.5 sm:py-4 rounded-2xl font-bold text-lg sm:text-xl flex items-center justify-center gap-2.5 cursor-pointer">
                         <i class="fa-solid fa-rocket"></i>
-                        <span>เริ่มต้นเลย</span>
+                        <span>เริ่มเกมเลย</span>
                     </button>
                 </div>
             </main>
-
-            <div class="h-1 sm:h-4"></div>
+            <div class="h-1"></div>
         </section>
 
         <!-- ==================== 3. หน้าเล่นเกม (GAMEPLAY SCREEN) ==================== -->
         <section id="screen-game" class="hidden flex-1 flex flex-col justify-between">
-            <!-- แถบด้านบน -->
-            <header class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
-                <div class="flex items-center gap-2 min-w-0">
-                    <button onclick="toggleSound()"
-                        class="btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-volume-high text-amber-400 text-sm sound-icon-sync"></i>
+            <!-- Header -->
+            <header class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    <button onclick="toggleSFX()" class="btn-surface w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0" title="เสียงเอฟเฟกต์">
+                        <i class="fa-solid fa-volume-high text-amber-400 text-xs sm:text-sm sfx-icon-sync"></i>
                     </button>
-                    <span id="gameplay-mode-badge" class="font-bold text-sm sm:text-lg text-white truncate">ฝึกซ้อม -
-                        ง่าย</span>
+                    <button onclick="toggleBGM()" class="btn-surface w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0" title="เพลงพื้นหลัง">
+                        <i class="fa-solid fa-music text-purple-300 text-xs sm:text-sm bgm-icon-sync"></i>
+                    </button>
+                    <span id="gameplay-mode-badge" class="font-bold text-xs sm:text-base text-white truncate">Practice - ง่าย</span>
+                    <span id="gameplay-room-badge" class="hidden px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold shrink-0"></span>
                 </div>
 
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <button onclick="startGame()"
-                        class="btn-secondary px-2.5 sm:px-3.5 py-1.5 sm:py-2 min-h-[36px] sm:min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1 sm:gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-rotate-right text-amber-400"></i>
-                        <span>เริ่มใหม่</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="togglePauseGame()" id="btn-pause-game" class="btn-surface px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium flex items-center gap-1 cursor-pointer">
+                        <i class="fa-solid fa-pause text-sky-400"></i>
+                        <span class="hidden sm:inline">พัก</span>
                     </button>
-                    <button onclick="confirmExitToHome()"
-                        class="btn-secondary px-2.5 sm:px-3.5 py-1.5 sm:py-2 min-h-[36px] sm:min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1 sm:gap-1.5 cursor-pointer">
+                    <button onclick="startGame()" class="btn-surface px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium flex items-center gap-1 cursor-pointer">
+                        <i class="fa-solid fa-rotate-right text-amber-400"></i>
+                        <span class="hidden sm:inline">เริ่มใหม่</span>
+                    </button>
+                    <button onclick="confirmExitToHome()" class="btn-surface px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium flex items-center gap-1 cursor-pointer">
                         <i class="fa-solid fa-house text-purple-300"></i>
-                        <span>หน้าหลัก</span>
+                        <span class="hidden sm:inline">ออก</span>
                     </button>
                 </div>
             </header>
 
-            <!-- การ์ดข้อมูลผู้เล่นและสถิติในรอบ -->
-            <div id="gameplay-hud" class="glass-card rounded-2xl p-3 sm:p-4 mb-2.5 sm:mb-3">
-                <!-- กรณีเล่นคนเดียว (ฝึกซ้อม / จับเวลา) -->
+            <!-- HUD Card -->
+            <div id="gameplay-hud" class="thai-frame rounded-2xl p-3 sm:p-4 mb-2.5">
+                <!-- Single Player HUD -->
                 <div id="hud-single" class="flex items-center justify-between gap-2">
-                    <div class="flex flex-col gap-0.5 sm:gap-1 min-w-0">
-                        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                            <i class="fa-solid fa-user-astronaut text-pink-400 text-xs sm:text-sm shrink-0"></i>
-                            <span id="hud-player-name"
-                                class="font-bold text-white text-xs sm:text-base truncate">ผู้เล่น</span>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span id="hud-player-name" class="font-bold text-white text-xs sm:text-base truncate">ผู้เล่น</span>
+                            <span id="hud-combo-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-[#160A2B] text-[10px] sm:text-xs font-extrabold">Combo x2</span>
                         </div>
-                        <div class="flex items-center gap-1.5 text-amber-400 font-bold text-base sm:text-xl">
+                        <div class="flex items-center gap-1.5 text-amber-400 font-extrabold text-lg sm:text-2xl">
                             <i class="fa-solid fa-coins text-xs sm:text-sm"></i>
                             <span id="hud-score">0</span>
                             <span class="text-[11px] sm:text-xs font-normal text-purple-200">คะแนน</span>
                         </div>
-                        <!-- หัวใจแสดงโอกาสที่เหลือ -->
-                        <div id="hud-hearts" class="flex items-center gap-1 sm:gap-1.5 mt-0.5 text-xs sm:text-sm">
-                            <i class="fa-solid fa-heart text-rose-500"></i>
-                            <i class="fa-solid fa-heart text-rose-500"></i>
-                            <i class="fa-solid fa-heart text-rose-500"></i>
-                        </div>
+                        <div id="hud-hearts" class="flex items-center gap-1 text-xs sm:text-sm mt-0.5"></div>
                     </div>
 
-                    <!-- ตัวนับเวลาตรงกลาง (ถ้ามี) -->
-                    <div id="hud-timer-box"
-                        class="hidden flex-col items-center justify-center bg-[#180a33]/80 border border-amber-400/40 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl shrink-0">
-                        <span class="text-[10px] sm:text-[11px] text-purple-200 uppercase tracking-wider">เวลา</span>
-                        <span id="hud-timer-val"
-                            class="text-xl sm:text-3xl font-extrabold text-amber-400 tabular-nums">60</span>
+                    <div id="hud-timer-box" class="hidden flex-col items-center justify-center bg-[#0B0614]/85 border border-amber-400/45 px-3.5 py-1.5 rounded-xl shrink-0">
+                        <span class="text-[10px] text-purple-200 uppercase">เวลา</span>
+                        <span id="hud-timer-val" class="text-xl sm:text-3xl font-extrabold text-amber-400 tabular-nums">60</span>
                     </div>
 
-                    <!-- สถิติ ถูก / ผิด ฝั่งขวา -->
-                    <div class="flex flex-col items-end gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold shrink-0">
-                        <div
-                            class="flex items-center gap-1.5 sm:gap-2 bg-emerald-500/15 border border-emerald-500/30 px-2.5 sm:px-3 py-1 rounded-lg text-emerald-400">
-                            <i class="fa-solid fa-square-check"></i>
+                    <div class="flex flex-col items-end gap-1 text-xs sm:text-sm font-semibold shrink-0">
+                        <div class="flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-lg text-emerald-400">
+                            <i class="fa-solid fa-check"></i>
                             <span>ถูก <span id="hud-correct">0</span></span>
                         </div>
-                        <div
-                            class="flex items-center gap-1.5 sm:gap-2 bg-rose-500/15 border border-rose-500/30 px-2.5 sm:px-3 py-1 rounded-lg text-rose-400">
-                            <i class="fa-solid fa-square-xmark"></i>
+                        <div class="flex items-center gap-1.5 bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 rounded-lg text-rose-400">
+                            <i class="fa-solid fa-xmark"></i>
                             <span>ผิด <span id="hud-wrong">0</span></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- กรณีโหมดแข่งขัน 2 ผู้เล่น -->
-                <div id="hud-versus" class="hidden grid-cols-2 gap-2 sm:gap-3">
-                    <div id="versus-p1-card"
-                        class="p-2.5 sm:p-3.5 rounded-xl border-2 border-amber-400 bg-purple-900/60 transition-all min-w-0">
-                        <div class="flex items-center justify-between gap-1">
-                            <span id="vp1-name" class="font-bold text-xs sm:text-sm text-white truncate">ผู้เล่น
-                                1</span>
-                            <span id="vp1-turn-badge"
-                                class="text-[10px] bg-amber-400 text-purple-950 font-bold px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">ตาคุณ!</span>
-                        </div>
-                        <div class="text-base sm:text-xl font-extrabold text-amber-400 mt-1"><span
-                                id="vp1-score">0</span> คะแนน</div>
-                        <div id="vp1-hearts" class="flex gap-1 text-xs mt-1 text-rose-500"></div>
+                <!-- Multiplayer HUD -->
+                <div id="hud-versus" class="hidden flex-col gap-2">
+                    <div id="vs-timer-row" class="hidden flex items-center justify-center gap-2 text-xs font-bold text-amber-300 bg-[#0B0614]/70 py-1 rounded-lg border border-amber-400/30">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <span>เวลาตอบข้อนี้: <span id="vs-timer-val" class="text-sm tabular-nums">10</span> วินาที</span>
                     </div>
-
-                    <div id="versus-p2-card"
-                        class="p-2.5 sm:p-3.5 rounded-xl border-2 border-transparent bg-[#1a0c36]/60 opacity-75 transition-all min-w-0">
-                        <div class="flex items-center justify-between gap-1">
-                            <span id="vp2-name" class="font-bold text-xs sm:text-sm text-white truncate">ผู้เล่น
-                                2</span>
-                            <span id="vp2-turn-badge"
-                                class="hidden text-[10px] bg-amber-400 text-purple-950 font-bold px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">ตาคุณ!</span>
+                    <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                        <div id="versus-p1-card" class="p-2.5 sm:p-3 rounded-xl border-2 border-amber-400 bg-purple-900/50 transition-all min-w-0">
+                            <div class="flex items-center justify-between gap-1">
+                                <span id="vp1-name" class="font-bold text-xs sm:text-sm text-white truncate">ผู้เล่น 1</span>
+                                <span id="vp1-turn-badge" class="text-[10px] bg-amber-400 text-[#160A2B] font-bold px-1.5 py-0.5 rounded-full shrink-0">ตาคุณ!</span>
+                            </div>
+                            <div class="text-base sm:text-xl font-extrabold text-amber-400 mt-0.5"><span id="vp1-score">0</span> คะแนน</div>
+                            <div id="vp1-hearts" class="flex gap-1 text-xs mt-1"></div>
                         </div>
-                        <div class="text-base sm:text-xl font-extrabold text-pink-400 mt-1"><span
-                                id="vp2-score">0</span> คะแนน</div>
-                        <div id="vp2-hearts" class="flex gap-1 text-xs mt-1 text-rose-500"></div>
+
+                        <div id="versus-p2-card" class="p-2.5 sm:p-3 rounded-xl border-2 border-transparent bg-[#0B0614]/60 opacity-75 transition-all min-w-0">
+                            <div class="flex items-center justify-between gap-1">
+                                <span id="vp2-name" class="font-bold text-xs sm:text-sm text-white truncate">ผู้เล่น 2</span>
+                                <span id="vp2-turn-badge" class="hidden text-[10px] bg-amber-400 text-[#160A2B] font-bold px-1.5 py-0.5 rounded-full shrink-0">ตาคุณ!</span>
+                            </div>
+                            <div class="text-base sm:text-xl font-extrabold text-pink-400 mt-0.5"><span id="vp2-score">0</span> คะแนน</div>
+                            <div id="vp2-hearts" class="flex gap-1 text-xs mt-1"></div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- แถบสายโซ่คำศัพท์ (Word Chain Breadcrumb) -->
-            <div class="mb-2 sm:mb-3">
-                <div id="word-chain-container"
-                    class="chain-scroll flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1.5 px-0.5">
-                    <!-- แท็กคำศัพท์จะถูกเพิ่มที่นี่ -->
-                </div>
+            <!-- Word Chain Breadcrumb -->
+            <div class="mb-2">
+                <div id="word-chain-container" class="chain-scroll flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 px-0.5"></div>
             </div>
 
-            <!-- การ์ดคำโจทย์หลักขนาดใหญ่ตรงกลาง -->
-            <div class="my-auto flex flex-col items-center">
-                <div id="prompt-card"
-                    class="prompt-word-card w-full rounded-2xl sm:rounded-3xl py-5 sm:py-9 md:py-11 px-4 sm:px-6 text-center relative overflow-hidden">
-                    <!-- ลวดลายตกแต่งมุมการ์ด -->
-                    <div
-                        class="absolute -top-10 -right-10 w-28 sm:w-32 h-28 sm:h-32 bg-white/10 rounded-full blur-xl pointer-events-none">
+            <!-- Center Gameplay Area -->
+            <div class="my-auto flex flex-col items-center relative">
+                <!-- Prompt Card -->
+                <div id="prompt-card" class="prompt-card-bg w-full rounded-2xl sm:rounded-3xl py-5 sm:py-8 md:py-10 px-4 sm:px-6 text-center relative overflow-hidden">
+                    <div id="floating-score-anchor" class="pointer-events-none absolute top-4 left-1/2 z-20"></div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold mb-1.5 bg-[#0B0614]/50 border border-amber-400/30 text-amber-300" id="current-word-category-pill">
+                        หมวดหมู่
                     </div>
-                    <div
-                        class="absolute -bottom-10 -left-10 w-28 sm:w-32 h-28 sm:h-32 bg-pink-500/20 rounded-full blur-xl pointer-events-none">
-                    </div>
-
-                    <p class="text-purple-100/90 text-xs sm:text-sm font-medium mb-1.5 sm:mb-2 tracking-wide">
-                        คำที่ต้องเชื่อมโยงกับ...
+                    <p class="text-purple-100/80 text-xs sm:text-sm font-medium mb-1">
+                        เลือกคำที่มีความเชื่อมโยงกับ...
                     </p>
-                    <h2 id="current-word-display"
-                        class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-wide drop-shadow-md animate-word-slide break-words">
-                        สามัคคีเภท
+                    <h2 id="current-word-display" class="text-3xl min-[400px]:text-4xl sm:text-5xl font-extrabold text-white tracking-wide drop-shadow-md animate-word-slide break-words leading-snug">
+                        สามัคคีเภทคำฉันท์
                     </h2>
                 </div>
 
-                <!-- ข้อความแจ้งเตือนผลการตอบและเกร็ดความรู้ใต้การ์ดคำโจทย์ -->
-                <div
-                    class="min-h-[2.75rem] sm:min-h-[3.5rem] flex flex-col items-center justify-center mt-1.5 sm:mt-2 px-1 text-center">
-                    <p id="feedback-message"
-                        class="text-xs sm:text-base font-bold transition-all duration-200 opacity-0">
-                        ถูกต้อง! +10 คะแนน
-                    </p>
-                    <p id="feedback-fact"
-                        class="text-[11px] sm:text-sm text-amber-200/90 mt-0.5 transition-all duration-200 opacity-0 max-w-xl leading-snug">
-                    </p>
+                <!-- Progressive 3-Tier Hint Bar -->
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 mt-2 px-1">
+                    <button type="button" onclick="requestProgressiveHint()" id="btn-progressive-hint" class="btn-surface px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer text-amber-300">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span id="hint-btn-label">ขอคำใบ้ (ระดับ 1/3)</span>
+                    </button>
+                    <span id="game-progress-counter" class="text-[11px] sm:text-xs text-purple-200/75"></span>
+                </div>
+                <div id="progressive-hint-box" class="hidden w-full mt-2 bg-amber-500/12 border border-amber-400/35 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-amber-200 text-left"></div>
+
+                <!-- Feedback & Literary Fact / Wrong-Answer Explanation -->
+                <div id="feedback-box" class="w-full min-h-[3rem] flex flex-col items-center justify-center mt-2 px-2 text-center">
+                    <p id="feedback-message" class="text-xs sm:text-base font-bold transition-all duration-200 opacity-0"></p>
+                    <div id="feedback-detail-card" class="hidden w-full mt-1.5 rounded-xl p-2.5 sm:p-3 text-left text-xs sm:text-sm border"></div>
                 </div>
 
-                <!-- พื้นที่ตอบคำถาม 1: ปุ่มตัวเลือก 4 ปุ่ม (โหมดง่าย & ปานกลาง) -->
-                <div id="choices-grid" class="w-full grid grid-cols-2 gap-2.5 sm:gap-3.5 mt-1">
-                    <!-- ปุ่มตัวเลือก 4 ปุ่มจะถูกสร้างด้วย JS -->
-                </div>
+                <!-- 4 Choices Grid -->
+                <div id="choices-grid" class="w-full grid grid-cols-2 gap-2.5 sm:gap-3.5 mt-1.5"></div>
 
-                <!-- พื้นที่ตอบคำถาม 2: ช่องพิมพ์คำตอบเอง (โหมดยาก) -->
-                <div id="hard-input-area" class="hidden w-full flex-col gap-2.5 sm:gap-3 mt-1">
+                <!-- Hard Mode Typed Input -->
+                <div id="hard-input-area" class="hidden w-full flex-col gap-2.5 mt-1.5">
                     <form onsubmit="submitTypedWord(event)" class="flex gap-2">
                         <input type="text" id="typed-word-input" autocomplete="off" placeholder="พิมพ์คำที่เชื่อมโยง..."
-                            class="flex-1 min-w-0 bg-[#1b0c38] border-2 border-purple-500/50 focus:border-amber-400 rounded-2xl px-3.5 sm:px-4 py-3 sm:py-3.5 text-white text-base sm:text-lg font-medium focus:outline-none placeholder:text-purple-300/40">
-                        <button type="submit"
-                            class="btn-gold shrink-0 px-4 sm:px-6 py-3 sm:py-3.5 rounded-2xl font-bold text-sm sm:text-lg flex items-center gap-1.5 sm:gap-2 cursor-pointer">
+                            class="flex-1 min-w-0 bg-[#0B0614]/90 border-2 border-purple-500/50 focus:border-amber-400 rounded-2xl px-3.5 sm:px-4 py-3 text-white text-base sm:text-lg font-medium focus:outline-none placeholder:text-purple-300/40">
+                        <button type="submit" class="btn-gold shrink-0 px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm sm:text-lg flex items-center gap-1.5 cursor-pointer">
                             <span>ส่งคำ</span>
                             <i class="fa-solid fa-paper-plane"></i>
                         </button>
                     </form>
-                    <div
-                        class="flex flex-col min-[440px]:flex-row min-[440px]:items-center justify-between gap-1.5 text-[11px] sm:text-xs text-purple-200/80 px-1">
-                        <span>พิมพ์ชื่อตัวละคร สถานที่ กลอุบาย ฉันทลักษณ์ หรือคำศัพท์ที่เกี่ยวข้อง</span>
-                        <button type="button" onclick="useHardHint()" id="btn-hard-hint"
-                            class="text-amber-300 hover:text-amber-200 underline font-medium cursor-pointer shrink-0 self-end min-[440px]:self-auto py-0.5">
-                            <i class="fa-solid fa-lightbulb mr-1"></i>ขอคำใบ้ (เหลือ 2 ครั้ง)
-                        </button>
-                    </div>
-                    <div id="hard-hint-display"
-                        class="hidden text-center text-xs sm:text-sm bg-amber-500/15 border border-amber-400/30 text-amber-200 py-2 px-3 rounded-xl">
-                    </div>
+                    <p class="text-[11px] text-purple-200/70 px-1">
+                        พิมพ์ชื่อตัวละคร สถานที่ กลอุบาย ฉันทลักษณ์ หรือคำศัพท์ที่เกี่ยวข้องตามเนื้อเรื่อง
+                    </p>
                 </div>
             </div>
 
-            <!-- ปุ่มจบเกมด้านล่างสุด -->
-            <div class="mt-3 sm:mt-5 flex justify-center">
-                <button onclick="endGame()"
-                    class="btn-secondary px-5 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer opacity-90 hover:opacity-100">
+            <!-- End Game Button -->
+            <div class="mt-3 sm:mt-4 flex justify-center">
+                <button onclick="endGame()" class="btn-surface px-5 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-flag-checkered text-amber-400"></i>
                     <span>จบเกมและดูผล</span>
                 </button>
             </div>
         </section>
 
-        <!-- ==================== 4. หน้าสรุปผลหลังจบเกม (SUMMARY SCREEN) ==================== -->
-        <section id="screen-summary"
-            class="hidden flex-1 flex flex-col justify-center items-center text-center animate-pop-in py-2 sm:py-4">
-            <!-- ไอคอนถ้วยรางวัล -->
-            <div
-                class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 p-0.5 shadow-lg shadow-amber-500/30 mb-2 sm:mb-3 animate-float">
-                <div class="w-full h-full bg-[#241046] rounded-2xl flex items-center justify-center">
+        <!-- ==================== 4. หน้าผลการแข่งขัน (SUMMARY SCREEN) ==================== -->
+        <section id="screen-summary" class="hidden flex-1 flex flex-col justify-center items-center text-center animate-pop-in py-3">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-600 p-0.5 shadow-lg mb-2.5 animate-float-slow">
+                <div class="w-full h-full bg-[#130826] rounded-2xl flex items-center justify-center">
                     <i class="fa-solid fa-trophy text-2xl sm:text-3xl text-amber-400"></i>
                 </div>
             </div>
 
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-pink-400 tracking-tight">
-                จบเกม
-            </h2>
-            <p id="summary-subtitle" class="text-purple-200/80 text-xs sm:text-base mt-1 mb-3.5 sm:mb-5">
-                จบการฝึกซ้อม
-            </p>
+            <h2 class="text-3xl sm:text-5xl font-extrabold title-gradient leading-snug">สรุปผลการเล่น</h2>
+            <p id="summary-subtitle" class="text-purple-200/80 text-xs sm:text-base mt-0.5 mb-4"></p>
 
-            <!-- การ์ดสรุปผลตรงกลาง -->
-            <div class="glass-card w-full max-w-lg md:max-w-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 mb-4 sm:mb-6">
-                <!-- กรณีผู้ชนะในโหมดแข่งขัน 2 คน -->
-                <div id="summary-versus-winner"
-                    class="hidden mb-3.5 sm:mb-4 pb-3.5 sm:pb-4 border-b border-purple-500/25">
+            <div class="thai-frame-gold w-full max-w-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 mb-4">
+                <!-- Versus Winner -->
+                <div id="summary-versus-winner" class="hidden mb-4 pb-3 border-b border-purple-500/25">
                     <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">ผลการแข่งขัน</span>
-                    <h3 id="versus-winner-text" class="text-xl sm:text-2xl font-extrabold text-white mt-1">ผู้เล่น 1
-                        ชนะ!</h3>
+                    <h3 id="versus-winner-text" class="text-xl sm:text-2xl font-extrabold text-white mt-1"></h3>
                     <div class="flex flex-wrap justify-center gap-x-6 gap-y-1 mt-2 text-xs sm:text-sm">
-                        <span class="text-blue-300"><strong id="sum-vp1-name">ผู้เล่น 1</strong>: <span
-                                id="sum-vp1-score">0</span> คะแนน</span>
-                        <span class="text-pink-300"><strong id="sum-vp2-name">ผู้เล่น 2</strong>: <span
-                                id="sum-vp2-score">0</span> คะแนน</span>
+                        <span class="text-sky-300"><strong id="sum-vp1-name"></strong>: <span id="sum-vp1-score">0</span> คะแนน</span>
+                        <span class="text-pink-300"><strong id="sum-vp2-name"></strong>: <span id="sum-vp2-score">0</span> คะแนน</span>
                     </div>
                 </div>
 
-                <!-- คะแนนรวมตัวเลขขนาดใหญ่ -->
-                <div class="mb-3.5 sm:mb-5">
-                    <div id="summary-total-score" class="text-4xl sm:text-6xl font-extrabold text-white tabular-nums">
-                        0
+                <!-- Score & Rewards -->
+                <div class="flex items-center justify-around gap-3 mb-4">
+                    <div>
+                        <div id="summary-total-score" class="text-4xl sm:text-5xl font-extrabold text-white tabular-nums">0</div>
+                        <div class="text-xs text-purple-200/75 mt-0.5">คะแนนรวม</div>
                     </div>
-                    <div class="text-xs sm:text-sm text-purple-200/80 mt-0.5 sm:mt-1">คะแนนรวม</div>
-                </div>
-
-                <!-- สถิติด้านล่างแบ่ง 3 คอลัมน์ -->
-                <div class="grid grid-cols-3 gap-2 py-3 sm:py-4 border-y border-purple-500/20">
-                    <div class="flex flex-col items-center">
-                        <i class="fa-solid fa-square-check text-emerald-400 text-base sm:text-lg mb-1"></i>
-                        <span id="summary-correct" class="text-base sm:text-lg font-bold text-white">0</span>
-                        <span class="text-[11px] sm:text-xs text-purple-200/70">ตอบถูก</span>
-                    </div>
-                    <div class="flex flex-col items-center border-x border-purple-500/20">
-                        <i class="fa-solid fa-xmark text-rose-400 text-base sm:text-lg mb-1"></i>
-                        <span id="summary-wrong" class="text-base sm:text-lg font-bold text-white">0</span>
-                        <span class="text-[11px] sm:text-xs text-purple-200/70">ตอบผิด</span>
-                    </div>
-                    <div class="flex flex-col items-center">
-                        <i class="fa-solid fa-stopwatch text-sky-400 text-base sm:text-lg mb-1"></i>
-                        <span id="summary-time" class="text-base sm:text-lg font-bold text-white">0</span>
-                        <span class="text-[11px] sm:text-xs text-purple-200/70">วินาที</span>
+                    <div class="h-12 w-px bg-purple-500/25"></div>
+                    <div class="text-left space-y-1">
+                        <div class="text-xs sm:text-sm font-bold text-amber-300"><i class="fa-solid fa-star mr-1"></i>+<span id="summary-exp-gained">0</span> EXP</div>
+                        <div class="text-xs sm:text-sm font-bold text-yellow-400"><i class="fa-solid fa-coins mr-1"></i>+<span id="summary-coins-gained">0</span> เหรียญ</div>
+                        <div id="summary-levelup-badge" class="hidden text-[11px] font-extrabold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-md border border-emerald-400/40">
+                            LEVEL UP! Lv.<span id="summary-new-level">2</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- ระดับความสำเร็จ -->
-                <div class="mt-3 sm:mt-4">
-                    <span class="text-[11px] sm:text-xs text-purple-200/70 block">ฉายาปราชญ์วรรณคดี</span>
-                    <span id="summary-rank-title"
-                        class="text-base sm:text-xl font-bold text-amber-400 mt-0.5 inline-block">
-                        ศิษย์ใหม่แห่งเวสาลี 📜
-                    </span>
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-4 gap-2 py-3 border-y border-purple-500/20 text-center">
+                    <div>
+                        <div id="summary-correct" class="text-base sm:text-lg font-bold text-emerald-400">0</div>
+                        <div class="text-[11px] text-purple-200/70">ตอบถูก</div>
+                    </div>
+                    <div>
+                        <div id="summary-wrong" class="text-base sm:text-lg font-bold text-rose-400">0</div>
+                        <div class="text-[11px] text-purple-200/70">ตอบผิด</div>
+                    </div>
+                    <div>
+                        <div id="summary-max-combo" class="text-base sm:text-lg font-bold text-amber-400">0x</div>
+                        <div class="text-[11px] text-purple-200/70">Max Combo</div>
+                    </div>
+                    <div>
+                        <div id="summary-time" class="text-base sm:text-lg font-bold text-sky-400">0s</div>
+                        <div class="text-[11px] text-purple-200/70">เวลาที่ใช้</div>
+                    </div>
                 </div>
 
-                <!-- สายโซ่คำศัพท์ทั้งหมดที่เชื่อมได้ -->
-                <div class="mt-3 sm:mt-4 pt-3 border-t border-purple-500/20 text-left">
-                    <span class="text-[11px] sm:text-xs text-purple-200/70 block mb-2">สายโซ่คำศัพท์ในรอบนี้ (<span
-                            id="summary-chain-count">1</span> คำ):</span>
-                    <div id="summary-chain-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
-                        <!-- ป้ายคำศัพท์ -->
-                    </div>
+                <!-- Newly Unlocked Achievements -->
+                <div id="summary-achievements-box" class="hidden mt-3 pt-3 border-b border-purple-500/20 pb-3 text-left">
+                    <span class="text-xs font-bold text-amber-300 block mb-1.5"><i class="fa-solid fa-award mr-1"></i>ปลดล็อกความสำเร็จใหม่!</span>
+                    <div id="summary-achievements-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Word Chain Recap -->
+                <div class="mt-3 text-left">
+                    <span class="text-xs text-purple-200/75 block mb-2">สายโซ่คำศัพท์ในรอบนี้ (<span id="summary-chain-count">0</span> คำ • แตะเพื่อดูความหมาย):</span>
+                    <div id="summary-chain-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto custom-scroll pr-1"></div>
                 </div>
             </div>
 
-            <!-- ปุ่มด้านล่าง 3 ปุ่ม -->
-            <div class="w-full max-w-lg md:max-w-xl flex flex-col gap-2.5 sm:gap-3">
-                <button onclick="startGame()"
-                    class="btn-gold w-full py-3 sm:py-3.5 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+            <div class="w-full max-w-xl flex flex-col gap-2.5">
+                <button onclick="startGame()" class="btn-gold w-full py-3.5 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-rotate-right"></i>
                     <span>เล่นอีกครั้ง</span>
                 </button>
-                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
-                    <button onclick="openLeaderboard()"
-                        class="btn-blue w-full py-3 sm:py-3.5 rounded-2xl font-bold text-sm sm:text-lg flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <button id="btn-summary-review" onclick="openReviewScreen()" class="hidden btn-royal py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer col-span-2 sm:col-span-1">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>ทบทวนคำที่ผิด</span>
+                    </button>
+                    <button onclick="openLeaderboardScreen()" class="btn-violet py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-trophy text-amber-300"></i>
                         <span>ดูอันดับ</span>
                     </button>
-                    <button onclick="showScreen('screen-home')"
-                        class="btn-secondary w-full py-3 sm:py-3.5 rounded-2xl font-bold text-sm sm:text-lg flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                    <button onclick="showScreen('screen-home')" class="btn-surface py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-house"></i>
-                        <span>กลับหน้าหลัก</span>
+                        <span>หน้าแรก</span>
                     </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. หน้าคลังความรู้ & แผนผังความสัมพันธ์ (KNOWLEDGE & GRAPH) ==================== -->
+        <section id="screen-knowledge" class="hidden flex-1 flex flex-col animate-pop-in">
+            <header class="flex items-center justify-between gap-2 mb-3">
+                <div class="min-w-0">
+                    <h2 class="text-lg sm:text-2xl font-bold text-amber-300 flex items-center gap-2 truncate">
+                        <i class="fa-solid fa-book-atlas"></i>
+                        <span>คลังความรู้สามัคคีเภทคำฉันท์</span>
+                    </h2>
+                    <p class="text-[11px] sm:text-xs text-purple-200/75">ข้อมูลวรรณคดี 9 หมวดหมู่ พร้อมแผนผังเชื่อมโยงแบบ Interactive</p>
+                </div>
+                <button onclick="showScreen('screen-home')" class="btn-surface px-3.5 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับ</span>
+                </button>
+            </header>
+
+            <!-- Sub-tabs: Bank vs Interactive Graph -->
+            <div class="grid grid-cols-2 gap-2 mb-3">
+                <button onclick="switchKnowledgeTab('bank')" id="tab-kb-bank" class="py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-400 text-[#160A2B] cursor-pointer flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>คลังคำศัพท์ (9 หมวด)</span>
+                </button>
+                <button onclick="switchKnowledgeTab('graph')" id="tab-kb-graph" class="py-2.5 rounded-xl font-bold text-xs sm:text-sm btn-surface cursor-pointer flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>แผนผังความสัมพันธ์</span>
+                </button>
+            </div>
+
+            <!-- Panel A: Knowledge Bank -->
+            <div id="panel-kb-bank" class="flex-1 flex flex-col min-h-0">
+                <div class="flex flex-col sm:flex-row gap-2 mb-2.5">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-300/60 text-sm"></i>
+                        <input type="text" id="kb-search-input" oninput="renderKnowledgeBank()" placeholder="ค้นหาคำศัพท์ ตัวละคร สถานที่ ฉันทลักษณ์..."
+                            class="w-full bg-[#130826] border border-purple-500/35 focus:border-amber-400 rounded-xl pl-9 pr-3.5 py-2.5 text-base sm:text-sm text-white focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Category Filter Chips -->
+                <div id="kb-category-filters" class="chain-scroll flex items-center gap-1.5 overflow-x-auto pb-2 mb-2"></div>
+
+                <!-- Word Detail Card (Shown when inspecting a word) -->
+                <div id="kb-detail-card" class="hidden thai-frame-gold rounded-2xl p-3.5 sm:p-4 mb-3 animate-pop-in">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                            <span id="kbd-category" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-1"></span>
+                            <h3 id="kbd-word" class="text-lg sm:text-2xl font-extrabold text-white"></h3>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="toggleFavoriteCurrentKB()" id="kbd-fav-btn" class="btn-surface w-9 h-9 rounded-full flex items-center justify-center cursor-pointer" title="รายการโปรด">
+                                <i class="fa-regular fa-star text-amber-400"></i>
+                            </button>
+                            <button onclick="jumpToGraphWord()" class="btn-surface px-3 h-9 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer text-sky-300">
+                                <i class="fa-solid fa-diagram-project"></i>
+                                <span>ดูแผนผัง</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="kbd-short" class="text-xs sm:text-sm text-amber-200 font-medium mb-1.5"></p>
+                    <p id="kbd-context" class="text-xs sm:text-sm text-purple-100/90 leading-relaxed mb-2"></p>
+                    <div class="bg-[#0B0614]/70 rounded-xl px-3 py-2 text-[11px] sm:text-xs text-sky-200 mb-2.5">
+                        <strong class="text-amber-300">ตัวอย่างการเชื่อมโยง:</strong> <span id="kbd-example"></span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold text-purple-300 block mb-1.5">คำที่เชื่อมโยงกันได้ (<span id="kbd-links-count">0</span> คำ):</span>
+                        <div id="kbd-links" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- Categories & Words Grid -->
+                <div id="kb-words-list" class="space-y-3 overflow-y-auto custom-scroll flex-1 pb-4"></div>
+            </div>
+
+            <!-- Panel B: Interactive Knowledge Graph -->
+            <div id="panel-kb-graph" class="hidden flex-1 flex flex-col min-h-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <select id="kg-category-select" onchange="KnowledgeGraph.setFilterCategory(this.value)" class="bg-[#130826] border border-purple-500/40 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none">
+                            <option value="ALL">ทุกหมวดหมู่ (9 หมวด)</option>
+                        </select>
+                        <button onclick="toggleGraphNeighborsOnly()" id="btn-kg-focus" class="btn-surface px-2.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">
+                            <i class="fa-solid fa-crosshairs mr-1 text-amber-400"></i>เฉพาะคำที่เชื่อม
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="KnowledgeGraph.zoomBy(1.2)" class="btn-surface w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer" title="ขยาย"><i class="fa-solid fa-plus text-xs"></i></button>
+                        <button onclick="KnowledgeGraph.zoomBy(0.83)" class="btn-surface w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer" title="ย่อ"><i class="fa-solid fa-minus text-xs"></i></button>
+                        <button onclick="KnowledgeGraph.resetView()" class="btn-surface px-2.5 h-8 rounded-lg text-xs font-semibold cursor-pointer">รีเซ็ต</button>
+                    </div>
+                </div>
+
+                <!-- Graph Viewport -->
+                <div class="thai-frame rounded-2xl overflow-hidden relative w-full h-[340px] sm:h-[420px]">
+                    <canvas id="kg-canvas"></canvas>
+                    <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none text-[10px] sm:text-xs text-purple-200/75 px-2">
+                        <span>ลากเพื่อสำรวจ • แตะ Node เพื่อดูรายละเอียด</span>
+                        <span>ซูมด้วยปุ่มหรือนิ้ว</span>
+                    </div>
+                </div>
+
+                <!-- Selected Node Inspector -->
+                <div id="kg-node-inspector" class="thai-frame-gold rounded-2xl p-3.5 mt-2.5">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span id="kg-sel-cat" class="px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0"></span>
+                            <h4 id="kg-sel-word" class="text-sm sm:text-base font-extrabold text-amber-300 truncate"></h4>
+                        </div>
+                        <button onclick="KnowledgeGraph.centerOnWord(KnowledgeGraph.selectedWord)" class="text-xs text-sky-300 hover:underline cursor-pointer shrink-0">
+                            <i class="fa-solid fa-location-crosshairs mr-1"></i>จัดกึ่งกลาง
+                        </button>
+                    </div>
+                    <p id="kg-sel-desc" class="text-xs text-purple-100/90 mb-2"></p>
+                    <div id="kg-sel-neighbors" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. หน้าทบทวนคำที่ผิด (WRONG ANSWER REVIEW) ==================== -->
+        <section id="screen-review" class="hidden flex-1 flex flex-col animate-pop-in">
+            <header class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-bold text-sky-300 flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>ทบทวนคำที่ตอบผิด</span>
+                    </h2>
+                    <p class="text-[11px] sm:text-xs text-purple-200/75">คลังข้อผิดพลาดเพื่อทบทวนความเข้าใจและฝึกซ้ำเฉพาะจุด</p>
+                </div>
+                <button onclick="showScreen('screen-home')" class="btn-surface px-3.5 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับ</span>
+                </button>
+            </header>
+
+            <!-- Review Summary Card -->
+            <div class="thai-frame-gold rounded-2xl p-4 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-4">
+                    <div>
+                        <div class="text-xs text-purple-200/75">ต้องทบทวน</div>
+                        <div id="review-pending-count" class="text-2xl font-extrabold text-rose-400">0</div>
+                    </div>
+                    <div class="h-9 w-px bg-purple-500/25"></div>
+                    <div>
+                        <div class="text-xs text-purple-200/75">ทบทวนผ่านแล้ว</div>
+                        <div id="review-mastered-count" class="text-2xl font-extrabold text-emerald-400">0</div>
+                    </div>
+                </div>
+                <button onclick="startReviewPractice()" id="btn-start-review-practice" class="btn-gold px-4 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <span>ฝึกเฉพาะคำที่ผิด</span>
+                </button>
+            </div>
+
+            <div id="review-list" class="space-y-2.5 overflow-y-auto custom-scroll flex-1 pb-4"></div>
+        </section>
+
+        <!-- ==================== 7. หน้าโปรไฟล์ ความสำเร็จ และภารกิจ (PROFILE) ==================== -->
+        <section id="screen-profile" class="hidden flex-1 flex flex-col animate-pop-in">
+            <header class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-lg sm:text-2xl font-bold text-pink-300 flex items-center gap-2">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    <span>โปรไฟล์ & ความก้าวหน้า</span>
+                </h2>
+                <button onclick="showScreen('screen-home')" class="btn-surface px-3.5 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับ</span>
+                </button>
+            </header>
+
+            <!-- Player Identity Card -->
+            <div class="thai-frame-gold rounded-2xl p-4 mb-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div id="profile-avatar-display" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 flex items-center justify-center text-2xl text-white border-2 border-amber-400 shrink-0"></div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="profile-name-input" maxlength="16" class="bg-[#0B0614]/80 border border-purple-500/40 focus:border-amber-400 rounded-xl px-3 py-1.5 text-white font-bold text-base sm:text-sm w-44 sm:w-52 focus:outline-none">
+                                <button onclick="saveProfileDetails()" class="btn-gold px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0">บันทึก</button>
+                            </div>
+                            <div class="text-xs text-amber-300 font-semibold mt-1" id="profile-rank-label">Lv.1 • ศิษย์ใหม่แห่งเวสาลี</div>
+                            <div class="w-full max-w-xs h-2 rounded-full bg-[#0B0614] mt-1.5 overflow-hidden">
+                                <div id="profile-exp-bar" class="h-full bg-gradient-to-r from-violet-500 to-amber-400" style="width: 0%"></div>
+                            </div>
+                            <div class="text-[10px] text-purple-200/75 mt-0.5"><span id="profile-exp-text">0 / 100 EXP</span> • <span id="profile-coins-text" class="text-yellow-300 font-bold">0 เหรียญ</span></div>
+                        </div>
+                    </div>
+                    <button onclick="openModal('modal-cloud-sync')" class="btn-surface px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+                        <i class="fa-solid fa-cloud text-sky-400"></i>
+                        <span id="cloud-status-label">บันทึกในเครื่อง (Guest)</span>
+                    </button>
+                </div>
+
+                <!-- Avatar Picker -->
+                <div class="mt-3 pt-3 border-t border-purple-500/20">
+                    <span class="text-[11px] text-purple-200/75 block mb-2">เลือกอวาตาร์ประจำตัว:</span>
+                    <div id="avatar-picker-grid" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Profile Sub-tabs -->
+            <div class="grid grid-cols-4 gap-1.5 mb-3">
+                <button onclick="switchProfileTab('stats')" id="ptab-stats" class="py-2 rounded-xl text-xs font-bold bg-amber-400 text-[#160A2B] cursor-pointer">สถิติ</button>
+                <button onclick="switchProfileTab('quests')" id="ptab-quests" class="py-2 rounded-xl text-xs font-bold btn-surface cursor-pointer">ภารกิจ</button>
+                <button onclick="switchProfileTab('achievements')" id="ptab-achievements" class="py-2 rounded-xl text-xs font-bold btn-surface cursor-pointer">ความสำเร็จ</button>
+                <button onclick="switchProfileTab('history')" id="ptab-history" class="py-2 rounded-xl text-xs font-bold btn-surface cursor-pointer">ประวัติ</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto custom-scroll pb-4">
+                <!-- Stats Tab -->
+                <div id="ppanel-stats" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                <!-- Quests Tab -->
+                <div id="ppanel-quests" class="hidden space-y-3"></div>
+                <!-- Achievements Tab -->
+                <div id="ppanel-achievements" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                <!-- History Tab -->
+                <div id="ppanel-history" class="hidden space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. หน้าจัดอันดับ (LEADERBOARD) ==================== -->
+        <section id="screen-leaderboard" class="hidden flex-1 flex flex-col animate-pop-in">
+            <header class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-bold text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>ตารางจัดอันดับคะแนน</span>
+                    </h2>
+                    <p id="lb-source-caption" class="text-[11px] sm:text-xs text-purple-200/75">จัดอันดับจากคะแนนการเล่นจริง</p>
+                </div>
+                <button onclick="showScreen('screen-home')" class="btn-surface px-3.5 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับ</span>
+                </button>
+            </header>
+
+            <div class="grid grid-cols-3 gap-2 mb-3">
+                <button onclick="switchLeaderboardPeriod('daily')" id="lb-tab-daily" class="py-2 rounded-xl text-xs sm:text-sm font-bold btn-surface cursor-pointer">รายวัน</button>
+                <button onclick="switchLeaderboardPeriod('weekly')" id="lb-tab-weekly" class="py-2 rounded-xl text-xs sm:text-sm font-bold btn-surface cursor-pointer">รายสัปดาห์</button>
+                <button onclick="switchLeaderboardPeriod('all')" id="lb-tab-all" class="py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-[#160A2B] cursor-pointer">ตลอดกาล</button>
+            </div>
+
+            <div id="leaderboard-list" class="space-y-2 overflow-y-auto custom-scroll flex-1 pb-4"></div>
+        </section>
+
+        <!-- ==================== 9. หน้าวิธีการเล่น (HOW TO PLAY) ==================== -->
+        <section id="screen-howto" class="hidden flex-1 flex flex-col animate-pop-in">
+            <header class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-lg sm:text-2xl font-bold text-sky-300 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>วิธีการเล่นและระบบการเรียนรู้</span>
+                </h2>
+                <button onclick="showScreen('screen-home')" class="btn-surface px-3.5 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer shrink-0">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับ</span>
+                </button>
+            </header>
+
+            <div class="space-y-3 overflow-y-auto custom-scroll flex-1 pb-4 text-xs sm:text-sm text-purple-100 leading-relaxed">
+                <div class="thai-frame-gold rounded-2xl p-4">
+                    <h3 class="font-bold text-amber-300 text-base mb-1.5">1. กติกาการเชื่อมโยงคำวรรณคดี</h3>
+                    <p>ดูคำโจทย์จากเรื่อง <strong>สามัคคีเภทคำฉันท์</strong> แล้วเลือกหรือพิมพ์คำศัพท์ที่มีความสัมพันธ์เกี่ยวข้องกันจริงในเนื้อเรื่อง ตัวละคร สถานที่ กลอุบาย หรือฉันทลักษณ์</p>
+                    <div class="mt-2.5 bg-[#0B0614]/80 p-2.5 rounded-xl text-center text-sky-200">
+                        วัสสการพราหมณ์ ➔ แคว้นมคธ ➔ พระเจ้าอชาตศัตรู ➔ แคว้นวัชชี ➔ กษัตริย์ลิจฉวี
+                    </div>
+                </div>
+
+                <div class="thai-frame rounded-2xl p-4">
+                    <h3 class="font-bold text-pink-300 text-base mb-2">2. โหมดการเล่นทั้ง 3 รูปแบบ</h3>
+                    <ul class="space-y-2">
+                        <li><strong class="text-emerald-400">Practice Mode:</strong> เล่นทบทวนแบบไม่จำกัดเวลา พร้อมคำอธิบายเชื่อมโยงทุกข้อ และหยุดเกมชั่วคราวได้</li>
+                        <li><strong class="text-sky-400">Time Attack:</strong> แข่งทำคะแนนภายใน 60 วินาที ยิ่งเชื่อมถูกต่อเนื่อง ยิ่งได้ตัวคูณ Combo สูง</li>
+                        <li><strong class="text-pink-400">Multiplayer:</strong> สลับเทิร์นประลองไหวพริบ 2 คน หรือสร้างรหัสห้อง (Room Code) เพื่อใช้ชุดโจทย์เดียวกัน</li>
+                    </ul>
+                </div>
+
+                <div class="thai-frame rounded-2xl p-4">
+                    <h3 class="font-bold text-amber-300 text-base mb-2">3. ระบบ Combo, คำใบ้ 3 ระดับ และทบทวนคำผิด</h3>
+                    <ul class="space-y-2">
+                        <li><strong class="text-amber-300">Combo & EXP:</strong> ตอบถูกต่อเนื่องจะเพิ่มตัวคูณโบนัส พร้อมสะสม EXP เพื่อเลื่อนระดับและรับเหรียญ</li>
+                        <li><strong class="text-sky-300">คำใบ้ 3 ระดับ:</strong> กดขอคำใบ้ได้สูงสุด 3 ขั้น (1. หมวดหมู่, 2. บริบท/ความหมาย, 3. ตัดตัวเลือกผิด/ใบ้อักษรขึ้นต้น)</li>
+                        <li><strong class="text-rose-300">ทบทวนคำผิด:</strong> ทุกข้อที่ตอบผิดจะแสดงเฉลยพร้อมคำอธิบายและบันทึกไว้ให้กลับมาฝึกซ้ำได้</li>
+                    </ul>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- ==================== MODALS (วิธีการเล่น / อันดับคะแนน / โปรไฟล์ / คลังคำ) ==================== -->
+    <!-- ==================== OVERLAYS & MODALS ==================== -->
 
-    <!-- Modal 1: วิธีการเล่น -->
-    <div id="modal-howto"
-        class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div
-            class="glass-card w-full max-w-lg md:max-w-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 animate-pop-in max-h-[86vh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-3 border-b border-purple-500/25 gap-2">
-                <h3 class="text-base sm:text-xl font-bold text-amber-400 flex items-center gap-2">
-                    <i class="fa-solid fa-book-open"></i> วิธีการเล่น (ฉบับสามัคคีเภทคำฉันท์)
+    <!-- Pause Overlay -->
+    <div id="modal-pause" class="hidden fixed inset-0 z-50 bg-[#0B0614]/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="thai-frame-gold w-full max-w-sm rounded-3xl p-6 text-center animate-pop-in">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/20 text-sky-300 flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-pause"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-1">หยุดเกมชั่วคราว</h3>
+            <p class="text-xs text-purple-200/80 mb-5">เวลาถูกหยุดไว้แล้ว พักหายใจสักครู่แล้วลุยต่อ!</p>
+            <div class="flex flex-col gap-2.5">
+                <button onclick="togglePauseGame()" class="btn-gold w-full py-3 rounded-xl font-bold cursor-pointer">เล่นต่อ</button>
+                <button onclick="togglePauseGame(); startGame();" class="btn-surface w-full py-3 rounded-xl font-bold cursor-pointer">เริ่มรอบใหม่</button>
+                <button onclick="togglePauseGame(); confirmExitToHome();" class="btn-surface w-full py-3 rounded-xl font-bold cursor-pointer text-rose-300">กลับหน้าแรก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Optional Cloud Sync (Supabase) Modal -->
+    <div id="modal-cloud-sync" class="hidden fixed inset-0 z-50 bg-[#0B0614]/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="thai-frame-gold w-full max-w-lg rounded-2xl sm:rounded-3xl p-4 sm:p-6 animate-pop-in max-h-[86vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-purple-500/25">
+                <h3 class="text-lg font-bold text-sky-300 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud"></i> เชื่อมต่อฐานข้อมูล Supabase (ทางเลือก)
                 </h3>
-                <button onclick="closeModal('modal-howto')"
-                    class="w-9 h-9 shrink-0 rounded-full bg-purple-800/60 hover:bg-purple-700 flex items-center justify-center text-white cursor-pointer">
+                <button onclick="closeModal('modal-cloud-sync')" class="w-9 h-9 rounded-full btn-surface flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="space-y-3.5 sm:space-y-4 mt-3.5 sm:mt-4 text-sm sm:text-base text-purple-100 leading-relaxed">
-                <div class="bg-[#1b0c38]/80 p-3.5 rounded-2xl border border-purple-500/20">
-                    <h4 class="font-bold text-amber-300 mb-1">🎯 กติกาพื้นฐาน</h4>
-                    <p>ดูคำศัพท์โจทย์จากเรื่อง <strong>สามัคคีเภทคำฉันท์</strong> แล้วเลือกหรือพิมพ์คำศัพท์ที่มี
-                        <strong>ความสัมพันธ์เชื่อมโยงกัน</strong> ในเนื้อเรื่อง บทประพันธ์ หรือความหมาย</p>
-                    <div class="mt-2 text-xs bg-purple-900/60 p-2 rounded-xl text-center text-sky-200 leading-relaxed">
-                        ตัวอย่าง: <strong>วัสสการพราหมณ์</strong> ➔ <strong>แคว้นมคธ</strong> ➔
-                        <strong>พระเจ้าอชาตศัตรู</strong> ➔ <strong>แคว้นวัชชี</strong> ➔
-                        <strong>กษัตริย์ลิจฉวี</strong>
-                    </div>
-                </div>
-
+            <div class="mt-3 space-y-3 text-xs sm:text-sm text-purple-100">
+                <p class="text-purple-200/85">โดยค่าเริ่มต้น เกมบันทึกข้อมูลทั้งหมดบนอุปกรณ์นี้ (ไม่ต้องสมัครสมาชิก) หากโรงเรียนต้องการซิงก์คะแนนและ Leaderboard ข้ามเครื่อง สามารถใส่ค่า Supabase Project URL และ Anon Key ได้ด้านล่าง</p>
                 <div>
-                    <h4 class="font-bold text-pink-400 mb-1.5">🎮 โหมดการเล่นทั้ง 3 แบบ</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><span class="text-amber-400 font-bold">• ฝึกซ้อม:</span> เล่นทบทวนความรู้แบบไม่จำกัดเวลา
-                            พร้อมอ่านเกร็ดความเชื่อมโยงทุกข้อ</li>
-                        <li><span class="text-blue-400 font-bold">• จับเวลา:</span> แข่งกับเวลา 60 วินาที
-                            เชื่อมคำให้ได้คะแนนสูงสุด</li>
-                        <li><span class="text-pink-400 font-bold">• แข่งขัน:</span> สลับเทิร์นประลองความรู้กับเพื่อน 2
-                            คน ใครพลาดครบ 3 ครั้งก่อนถือว่าแพ้!</li>
-                    </ul>
+                    <label class="block text-xs text-purple-200 mb-1">Supabase URL</label>
+                    <input type="url" id="sb-url-input" placeholder="https://your-project.supabase.co" class="w-full bg-[#0B0614] border border-purple-500/40 rounded-xl px-3 py-2 text-white text-base sm:text-sm focus:outline-none">
                 </div>
-
                 <div>
-                    <h4 class="font-bold text-emerald-400 mb-1">⭐ การคิดคะแนน</h4>
-                    <p class="text-sm">ตอบถูกแต่ละครั้งรับทันที <strong>+10 คะแนน</strong>
-                        และคำที่เลือกจะกลายเป็นคำโจทย์ถัดไปทันที หากตอบผิดหรือหมดเวลาจะเสียโอกาส 1 ดวง</p>
+                    <label class="block text-xs text-purple-200 mb-1">Supabase Anon Public Key</label>
+                    <input type="text" id="sb-key-input" placeholder="eyJhbGciOi..." class="w-full bg-[#0B0614] border border-purple-500/40 rounded-xl px-3 py-2 text-white text-base sm:text-sm focus:outline-none">
                 </div>
+                <details class="bg-[#0B0614]/80 rounded-xl p-3 border border-purple-500/20">
+                    <summary class="font-bold text-amber-300 cursor-pointer">ดู SQL Schema & RLS Policies สำหรับ Supabase</summary>
+                    <pre class="mt-2 text-[10px] text-sky-200 overflow-x-auto whitespace-pre-wrap">create table profiles (
+  player_id text primary key,
+  name text not null,
+  avatar_id text default 'sage',
+  exp int default 0,
+  coins int default 0,
+  best_score int default 0,
+  updated_at timestamptz default now()
+);
+create table leaderboard_scores (
+  id bigint generated always as identity primary key,
+  player_id text not null,
+  player_name text not null,
+  avatar_id text default 'sage',
+  score int not null check (score >= 0 and score <= 5000),
+  correct_count int default 0,
+  mode text not null,
+  difficulty text not null,
+  created_at timestamptz default now()
+);
+alter table profiles enable row level security;
+alter table leaderboard_scores enable row level security;
+create policy "public_read_scores" on leaderboard_scores for select using (true);
+create policy "insert_valid_scores" on leaderboard_scores for insert with check (score >= 0 and score <= 5000);
+create policy "read_profiles" on profiles for select using (true);
+create policy "upsert_own_profile" on profiles for insert with check (true);
+create policy "update_own_profile" on profiles for update using (true);</pre>
+                </details>
             </div>
-            <button onclick="closeModal('modal-howto')"
-                class="btn-gold w-full py-3 rounded-xl font-bold mt-4 sm:mt-5 cursor-pointer">
-                เข้าใจแล้ว ลุยเลย!
-            </button>
+            <div class="flex gap-2 mt-4">
+                <button onclick="saveCloudConfig()" class="btn-gold flex-1 py-2.5 rounded-xl font-bold text-sm cursor-pointer">บันทึกการเชื่อมต่อ</button>
+                <button onclick="clearCloudConfig()" class="btn-surface px-4 py-2.5 rounded-xl font-bold text-sm cursor-pointer text-rose-300">ใช้โหมดในเครื่อง</button>
+            </div>
         </div>
     </div>
 
-    <!-- Modal 2: จัดอันดับคะแนน -->
-    <div id="modal-leaderboard"
-        class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div
-            class="glass-card w-full max-w-lg md:max-w-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 animate-pop-in max-h-[86vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-purple-500/25 gap-2">
-                <h3 class="text-lg sm:text-xl font-bold text-amber-400 flex items-center gap-2">
-                    <i class="fa-solid fa-trophy"></i> จัดอันดับคะแนนสูงสุด
-                </h3>
-                <button onclick="closeModal('modal-leaderboard')"
-                    class="w-9 h-9 shrink-0 rounded-full bg-purple-800/60 hover:bg-purple-700 flex items-center justify-center text-white cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div id="leaderboard-list" class="mt-3.5 sm:mt-4 space-y-2 sm:space-y-2.5 overflow-y-auto flex-1 pr-1">
-                <!-- รายการอันดับถูกสร้างด้วย JS -->
-            </div>
-            <button onclick="closeModal('modal-leaderboard')"
-                class="btn-secondary w-full py-3 rounded-xl font-bold mt-3.5 sm:mt-4 cursor-pointer">
-                ปิดหน้าต่าง
-            </button>
-        </div>
-    </div>
-
-    <!-- Modal 3: โปรไฟล์ผู้เล่น -->
-    <div id="modal-profile"
-        class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div class="glass-card w-full max-w-md rounded-2xl sm:rounded-3xl p-4 sm:p-6 animate-pop-in">
-            <div class="flex items-center justify-between pb-3 border-b border-purple-500/25 gap-2">
-                <h3 class="text-lg sm:text-xl font-bold text-pink-400 flex items-center gap-2">
-                    <i class="fa-solid fa-user-astronaut"></i> โปรไฟล์ผู้เล่น
-                </h3>
-                <button onclick="closeModal('modal-profile')"
-                    class="w-9 h-9 shrink-0 rounded-full bg-purple-800/60 hover:bg-purple-700 flex items-center justify-center text-white cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="mt-4 space-y-4">
-                <div>
-                    <label class="block text-xs text-purple-200 mb-1.5">ชื่อผู้เล่นของคุณ</label>
-                    <input type="text" id="profile-name-input" maxlength="16"
-                        class="w-full bg-[#1b0c38] border border-purple-500/40 focus:border-amber-400 rounded-xl px-4 py-3 text-white text-base font-semibold focus:outline-none"
-                        placeholder="ใส่ชื่อของคุณ...">
-                </div>
-
-                <div
-                    class="grid grid-cols-2 gap-3 bg-[#1b0c38]/80 p-3.5 sm:p-4 rounded-2xl border border-purple-500/20 text-center">
-                    <div>
-                        <span class="text-xs text-purple-300">คะแนนสูงสุด</span>
-                        <div id="stat-best-score" class="text-2xl font-extrabold text-amber-400 mt-0.5">0</div>
-                    </div>
-                    <div>
-                        <span class="text-xs text-purple-300">เชื่อมคำสะสม</span>
-                        <div id="stat-total-words" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</div>
-                    </div>
-                </div>
-            </div>
-            <button onclick="saveProfile()"
-                class="btn-gold w-full py-3 rounded-xl font-bold mt-4 sm:mt-5 cursor-pointer">
-                บันทึกข้อมูล
-            </button>
-        </div>
-    </div>
-
-    <!-- Modal 4: คลังคำศัพท์ -->
-    <div id="modal-wordbank"
-        class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div
-            class="glass-card w-full max-w-2xl md:max-w-3xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 animate-pop-in max-h-[86vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-purple-500/25 gap-2">
-                <div class="min-w-0">
-                    <h3 class="text-base sm:text-xl font-bold text-amber-300 flex items-center gap-2">
-                        <i class="fa-solid fa-scroll shrink-0"></i> <span class="truncate">คลังความรู้ &
-                            คำศัพท์สามัคคีเภทคำฉันท์</span>
-                    </h3>
-                    <p class="text-[11px] sm:text-xs text-purple-200/75 mt-0.5">เครือข่ายคำศัพท์สำคัญกว่า <span
-                            id="wordbank-total-count">0</span> คำ (แตะที่คำเพื่อดูความเชื่อมโยง)</p>
-                </div>
-                <button onclick="closeModal('modal-wordbank')"
-                    class="w-9 h-9 shrink-0 rounded-full bg-purple-800/60 hover:bg-purple-700 flex items-center justify-center text-white cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <!-- กล่องแสดงรายละเอียดความเชื่อมโยงเมื่อคลิกคำในคลัง -->
-            <div id="wordbank-detail-box"
-                class="hidden mt-3 bg-amber-500/15 border border-amber-400/40 rounded-2xl p-3 sm:p-3.5 text-sm">
-                <div class="font-bold text-amber-300 mb-1" id="wb-selected-word">คำศัพท์</div>
-                <div class="text-purple-100 text-xs mb-2" id="wb-selected-desc">คำอธิบาย</div>
-                <div class="flex flex-wrap gap-1.5" id="wb-selected-links"></div>
-            </div>
-            <div id="wordbank-content" class="mt-3 space-y-3 sm:space-y-4 overflow-y-auto flex-1 pr-1">
-                <!-- หมวดหมู่และรายการคำศัพท์ -->
-            </div>
-            <button onclick="closeModal('modal-wordbank')"
-                class="btn-secondary w-full py-3 rounded-xl font-bold mt-3.5 sm:mt-4 cursor-pointer">
-                ปิดคลังความรู้
-            </button>
-        </div>
-    </div>
-
-    <script>
-        /**
-         * ============================================================================
-         * 1. ระบบเสียงสังเคราะห์ (Web Audio API Sound Effects)
-         * ============================================================================
-         */
-        let soundEnabled = true;
-        let audioCtx = null;
-
-        function initAudio() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) audioCtx = new AudioContext();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function playSound(type) {
-            if (!soundEnabled) return;
-            try {
-                initAudio();
-                if (!audioCtx) return;
-
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                if (type === 'click') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(520, now);
-                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-                    osc.start(now);
-                    osc.stop(now + 0.06);
-                } else if (type === 'correct') {
-                    // เสียงปิ๊ง 2 จังหวะสดใสเหมือนในคลิป
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(587.33, now); // D5
-                    osc.frequency.setValueAtTime(880, now + 0.08); // A5
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-                    osc.start(now);
-                    osc.stop(now + 0.25);
-                } else if (type === 'wrong') {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(210, now);
-                    osc.frequency.linearRampToValueAtTime(140, now + 0.22);
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-                    osc.start(now);
-                    osc.stop(now + 0.24);
-                } else if (type === 'gameover') {
-                    // เสียงแฟนแฟร์จบเกม
-                    const notes = [523.25, 659.25, 783.99, 1046.50];
-                    notes.forEach((freq, i) => {
-                        const o = audioCtx.createOscillator();
-                        const g = audioCtx.createGain();
-                        o.type = 'triangle';
-                        o.connect(g);
-                        g.connect(audioCtx.destination);
-                        o.frequency.setValueAtTime(freq, now + i * 0.09);
-                        g.gain.setValueAtTime(0.16, now + i * 0.09);
-                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
-                        o.start(now + i * 0.09);
-                        o.stop(now + i * 0.09 + 0.35);
-                    });
-                }
-            } catch (e) {
-                console.warn('Audio error:', e);
-            }
-        }
-
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            const iconHome = document.getElementById('sound-icon-home');
-            const textHome = document.getElementById('sound-text-home');
-            const syncIcons = document.querySelectorAll('.sound-icon-sync');
-
-            if (soundEnabled) {
-                iconHome.className = 'fa-solid fa-volume-high text-amber-400';
-                textHome.textContent = 'เปิดเสียง';
-                syncIcons.forEach(ic => ic.className = 'fa-solid fa-volume-high text-amber-400 sound-icon-sync');
-                playSound('click');
-            } else {
-                iconHome.className = 'fa-solid fa-volume-xmark text-rose-400';
-                textHome.textContent = 'ปิดเสียง';
-                syncIcons.forEach(ic => ic.className = 'fa-solid fa-volume-xmark text-rose-400 sound-icon-sync');
-            }
-        }
-
-        /**
-         * ============================================================================
-         * 2. เครือข่ายกราฟคำศัพท์วรรณคดีไทย "สามัคคีเภทคำฉันท์"
-         *    ครอบคลุมผู้แต่ง ที่มา ตัวละคร สถานที่ กลอุบาย ฉันทลักษณ์ และคำศัพท์เฉพาะ
-         * ============================================================================
-         */
-        const WORD_CATEGORIES = {
-            'ผู้แต่งและที่มาของเรื่อง': [
-                'สามัคคีเภทคำฉันท์', 'นายชิต บุรทัต', 'รัชกาลที่ ๖', 'พ.ศ. ๒๔๕๗',
-                'คัมภีร์สุมังคลวิลาสินี', 'อรรถกถา', 'มหาปรินิพพานสูตร', 'ประชุมพงศาวดาร',
-                'มุขปาฐะ', 'พระพุทธเจ้า', 'พระอานนท์'
-            ],
-            'ตัวละครสำคัญ': [
-                'พระเจ้าอชาตศัตรู', 'วัสสการพราหมณ์', 'กษัตริย์ลิจฉวี', 'พระเจ้าพิมพิสาร',
-                'ปุโรหิต', 'ราชทูต', 'บรมกษัตริย์', 'นฤบาล', 'ภูบดี', 'ไพรี'
-            ],
-            'สถานที่และบ้านเมือง': [
-                'แคว้นมคธ', 'กรุงราชคฤห์', 'แคว้นวัชชี', 'กรุงเวสาลี',
-                'แม่น้ำคงคา', 'สัณฐาคาร', 'ป้อมปราการ'
-            ],
-            'เหตุการณ์และกลอุบาย': [
-                'ยุยงแตกสามัคคี', 'วัชชีธรรม ๗ ประการ', 'ตีกลองนัดประชุม', 'สอนศิลปวิทยา',
-                'ปลอมตัวเป็นคนโทษ', 'เฆี่ยนหลังโกนศีรษะ', 'แกล้งผิดใจ', 'ความพินาศ',
-                'สามัคคีธรรม', 'แตกความสามัคคี', 'อุบาย', 'ปัญญา'
-            ],
-            'คำประพันธ์และฉันทลักษณ์': [
-                'คำฉันท์', 'กาพย์', 'อินทรวิเชียรฉันท์ ๑๑', 'วสันตดิลกฉันท์ ๑๔',
-                'สัททุลวิกกีฬิตฉันท์ ๑๙', 'อีทิสังฉันท์ ๒๐', 'ภุชงคประยาตฉันท์ ๑๒',
-                'กาพย์ฉบัง ๑๖', 'กาพย์สุรางคนางค์ ๒๘', 'ครุ-ลหุ'
-            ],
-            'คำศัพท์เฉพาะและสำนวนในเรื่อง': [
-                'อัปปะมาท', 'อนุสติ', 'ราวี', 'อยุติธรรม', 'ทิฐิมานะ', 'โกลาหล'
-            ]
-        };
-
-        // คำอธิบายสั้นๆ ของคำศัพท์แต่ละคำในเรื่องสามัคคีเภทคำฉันท์
-        const WORD_DEFINITIONS = {
-            'สามัคคีเภทคำฉันท์': 'วรรณคดีคำฉันท์เรื่องเอก แปลว่า "การทำลายความสามัคคี"',
-            'นายชิต บุรทัต': 'กวีเอกผู้แต่งเรื่องสามัคคีเภทคำฉันท์ ในสมัยรัชกาลที่ ๖',
-            'รัชกาลที่ ๖': 'พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว รัชสมัยที่แต่งเรื่องนี้เพื่อปลุกใจให้คนไทยสามัคคี',
-            'พ.ศ. ๒๔๕๗': 'ปีที่นายชิต บุรทัต ประพันธ์เรื่องสามัคคีเภทคำฉันท์ (ช่วงสงครามโลกครั้งที่ ๑)',
-            'คัมภีร์สุมังคลวิลาสินี': 'คัมภีร์อรรถกถาที่เป็นที่มาของเนื้อเรื่องสามัคคีเภทคำฉันท์',
-            'อรรถกถา': 'คัมภีร์อธิบายความในพระไตรปิฎก รวมถึงคัมภีร์สุมังคลวิลาสินี',
-            'มหาปรินิพพานสูตร': 'พระสูตรในทีฆนิกายที่กล่าวถึงวัชชีธรรม ๗ ประการ',
-            'ประชุมพงศาวดาร': 'หนังสือประวัติศาสตร์ไทย ภาคที่ ๓ ที่กล่าวถึงอุบายทำลายเมืองคล้ายในเรื่อง',
-            'มุขปาฐะ': 'การเล่าสืบต่อกันมาด้วยปากเปล่าก่อนบันทึกเป็นลายลักษณ์อักษร',
-            'พระพุทธเจ้า': 'ทรงตรัสแสดงวัชชีธรรม ๗ ประการแก่พระอานนท์',
-            'พระอานนท์': 'พุทธอนุชาและพุทธอุปัฏฐาก ผู้ทูลถามและสนทนาธรรมกับพระพุทธเจ้า',
-            'พระเจ้าอชาตศัตรู': 'กษัตริย์ผู้ครองแคว้นมคธ ผู้ปรารถนาจะตีแคว้นวัชชี',
-            'วัสสการพราหมณ์': 'ปุโรหิตที่ปรึกษาผู้ฉลาดหลักแหลมของพระเจ้าอชาตศัตรู ผู้วางแผนทำลายความสามัคคี',
-            'กษัตริย์ลิจฉวี': 'เหล่ากษัตริย์ผู้ร่วมกันปกครองแคว้นวัชชีด้วยความสามัคคี',
-            'พระเจ้าพิมพิสาร': 'พระราชบิดาของพระเจ้าอชาตศัตรู อดีตกษัตริย์แห่งแคว้นมคธ',
-            'ปุโรหิต': 'ตำแหน่งพราหมณ์ที่ปรึกษาราชการแผ่นดินของวัสสการพราหมณ์',
-            'ราชทูต': 'ทูตผู้เชิญพระราชสาส์น สื่อถึงการทูตและข่าวสารระหว่างแคว้น',
-            'บรมกษัตริย์': 'พระมหากษัตริย์ผู้ยิ่งใหญ่ คำไวพจน์เรียกพระราชาในเรื่อง',
-            'นฤบาล': 'คำไวพจน์แปลว่า ผู้คุ้มครองคน หรือ พระมหากษัตริย์',
-            'ภูบดี': 'คำไวพจน์แปลว่า ผู้เป็นใหญ่ในแผ่นดิน หรือ พระมหากษัตริย์',
-            'ไพรี': 'คำศัพท์ในเรื่องแปลว่า ข้าศึก ศัตรู',
-            'แคว้นมคธ': 'อาณาจักรของพระเจ้าอชาตศัตรู มีเมืองหลวงคือกรุงราชคฤห์',
-            'กรุงราชคฤห์': 'เมืองหลวงของแคว้นมคธ จุดเริ่มต้นของการวางแผนอุบาย',
-            'แคว้นวัชชี': 'อาณาจักรของเหล่ากษัตริย์ลิจฉวี มีเมืองหลวงคือกรุงเวสาลี',
-            'กรุงเวสาลี': 'เมืองหลวงของแคว้นวัชชี ที่วัสสการพราหมณ์ลอบเข้าไปยุยง',
-            'แม่น้ำคงคา': 'แม่น้ำสายสำคัญที่กั้นพรมแดนระหว่างแคว้นมคธกับแคว้นวัชชี',
-            'สัณฐาคาร': 'หอประชุมของเหล่ากษัตริย์ลิจฉวี ใช้เป็นที่ปรึกษาราชการแผ่นดิน',
-            'ป้อมปราการ': 'กำแพงและด่านป้องกันเมืองกรุงเวสาลีที่แข็งแกร่ง',
-            'ยุยงแตกสามัคคี': 'กลอุบายหลักที่วัสสการพราหมณ์ใช้เวลานานถึง ๓ ปีจนสำเร็จ',
-            'วัชชีธรรม ๗ ประการ': 'หลักธรรม ๗ ข้อที่ทำให้ชาววัชชีเจริญรุ่งเรืองและไม่มีใครเอาชนะได้',
-            'ตีกลองนัดประชุม': 'สัญญาณเรียกประชุมกษัตริย์ลิจฉวี แต่ภายหลังไม่มีผู้ใดยอมมาประชุม',
-            'สอนศิลปวิทยา': 'หน้าที่ของวัสสการพราหมณ์เมื่อเข้าไปอยู่ในกรุงเวสาลี ทำให้ได้ใกล้ชิดพระกุมาร',
-            'ปลอมตัวเป็นคนโทษ': 'กลอุบายของวัสสการพราหมณ์ที่แกล้งถูกลงโทษเพื่อหนีไปแคว้นวัชชี',
-            'เฆี่ยนหลังโกนศีรษะ': 'การลงทัณฑ์ตามแผนลับเพื่อให้กษัตริย์ลิจฉวีหลงเชื่อว่าวัสสการพราหมณ์ถูกเนรเทศจริง',
-            'แกล้งผิดใจ': 'การแสดงละครทัดทานพระเจ้าอชาตศัตรูในท้องพระโรงเพื่อสร้างความสมจริง',
-            'ความพินาศ': 'ผลลัพธ์สุดท้ายของแคว้นวัชชีเมื่อขาดความสามัคคีธรรม',
-            'สามัคคีธรรม': 'ความพร้อมเพรียงเป็นน้ำหนึ่งใจเดียวกัน แก่นสำคัญของเรื่อง',
-            'แตกความสามัคคี': 'ความแตกแยกหวาดระแวงกันเองซึ่งนำไปสู่ความล่มสลาย',
-            'อุบาย': 'แผนการอันแยบยลของวัสสการพราหมณ์ในการเอาชนะโดยไม่ต้องรบพุ่ง',
-            'ปัญญา': 'สติปัญญาและไหวพริบที่สำคัญกว่ากำลังทหารในการทำศึก',
-            'คำฉันท์': 'คำประพันธ์บังคับครุ-ลหุ เป็นรูปแบบหลักของเรื่องนี้',
-            'กาพย์': 'คำประพันธ์ที่แต่งสลับกับคำฉันท์ในเรื่องสามัคคีเภทคำฉันท์',
-            'อินทรวิเชียรฉันท์ ๑๑': 'ฉันท์ที่ใช้บรรยายเนื้อความทั่วไปและคำสอนอย่างไพเราะ',
-            'วสันตดิลกฉันท์ ๑๔': 'ฉันท์ที่มีลีลางดงาม ใช้ชมความงามหรือพรรณนาความ',
-            'สัททุลวิกกีฬิตฉันท์ ๑๙': 'ฉันท์ที่มีจังหวะเข้มแข็ง นิยมใช้แต่งบทไหว้ครูและบทแสดงอารมณ์',
-            'อีทิสังฉันท์ ๒๐': 'ฉันท์ที่ให้อารมณ์ตื่นเต้น โกรธเกรี้ยว เช่น ตอนพระเจ้าอชาตศัตรูทรงกริ้ว',
-            'ภุชงคประยาตฉันท์ ๑๒': 'ฉันท์ที่มีลีลาคล้ายงูเลื้อย ใช้พรรณนาความเคลื่อนไหวหรือความรู้สึก',
-            'กาพย์ฉบัง ๑๖': 'กาพย์ที่แต่งสลับกับฉันท์ เพื่อดำเนินเรื่องให้กระชับฉับไว',
-            'กาพย์สุรางคนางค์ ๒๘': 'กาพย์ที่มีจังหวะคึกคัก ใช้บรรยายเหตุการณ์ชุลมุนหรือเคลื่อนทัพ',
-            'ครุ-ลหุ': 'ลักษณะคำเสียงหนัก (ครุ) และเสียงเบา (ลหุ) ที่เป็นหัวใจของการแต่งคำฉันท์',
-            'อัปปะมาท': 'ความไม่ประมาท ข้อคิดสำคัญที่กวีฝากไว้ในตอนท้ายเรื่อง',
-            'อนุสติ': 'ความระลึกถึงสิ่งที่ดีงาม เป็นสติเตือนใจให้รักษาความสามัคคี',
-            'ราวี': 'คำศัพท์ในเรื่องแปลว่า รุกราน รบกวน หรือโจมตี',
-            'อยุติธรรม': 'ความไม่เป็นธรรม ความลำเอียงที่เกิดขึ้นเมื่อขาดความสามัคคี',
-            'ทิฐิมานะ': 'ความถือตัว ดื้อรั้น ไม่ยอมลดละให้กันของเหล่ากษัตริย์ลิจฉวี',
-            'โกลาหล': 'ความวุ่นวายอลหม่านเมื่อกองทัพมคธยกพลเข้ายึดกรุงเวสาลี'
-        };
-
-        // คู่ความสัมพันธ์ระหว่างคำพร้อมเหตุผลสั้นๆ (Relation Explanations)
-        const PAIR_EXPLANATIONS = {};
-        const RAW_RELATIONS = [
-            // ผู้แต่งและที่มา
-            ['สามัคคีเภทคำฉันท์', 'นายชิต บุรทัต', 'นายชิต บุรทัต เป็นผู้ประพันธ์เรื่องสามัคคีเภทคำฉันท์'],
-            ['สามัคคีเภทคำฉันท์', 'รัชกาลที่ ๖', 'ประพันธ์ขึ้นในสมัยรัชกาลที่ ๖ เพื่อปลุกใจให้คนไทยรักสามัคคี'],
-            ['สามัคคีเภทคำฉันท์', 'พ.ศ. ๒๔๕๗', 'แต่งขึ้นในปี พ.ศ. ๒๔๕๗ ตรงกับช่วงสงครามโลกครั้งที่ ๑'],
-            ['สามัคคีเภทคำฉันท์', 'คัมภีร์สุมังคลวิลาสินี', 'นำเค้าโครงเรื่องมาจากคัมภีร์สุมังคลวิลาสินี'],
-            ['สามัคคีเภทคำฉันท์', 'คำฉันท์', 'แต่งด้วยคำประพันธ์ประเภทคำฉันท์สลับกับกาพย์'],
-            ['สามัคคีเภทคำฉันท์', 'สามัคคีธรรม', 'แก่นสำคัญของเรื่องคือคุณค่าของสามัคคีธรรม'],
-            ['นายชิต บุรทัต', 'รัชกาลที่ ๖', 'นายชิต บุรทัต เป็นกวีเอกในรัชสมัยพระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว'],
-            ['นายชิต บุรทัต', 'พ.ศ. ๒๔๕๗', 'นายชิต บุรทัต แต่งสามัคคีเภทคำฉันท์ในปี พ.ศ. ๒๔๕๗'],
-            ['นายชิต บุรทัต', 'คำฉันท์', 'นายชิต บุรทัต ได้รับยกย่องว่าเป็นกวีเอกด้านการแต่งคำฉันท์'],
-            ['รัชกาลที่ ๖', 'พ.ศ. ๒๔๕๗', 'ปี พ.ศ. ๒๔๕๗ อยู่ในรัชสมัยของรัชกาลที่ ๖'],
-            ['คัมภีร์สุมังคลวิลาสินี', 'อรรถกถา', 'สุมังคลวิลาสินีเป็นคัมภีร์อรรถกถาอธิบายความในพระไตรปิฎก'],
-            ['คัมภีร์สุมังคลวิลาสินี', 'มหาปรินิพพานสูตร', 'เป็นอรรถกถาอธิบายความในมหาปรินิพพานสูตร'],
-            ['คัมภีร์สุมังคลวิลาสินี', 'ประชุมพงศาวดาร', 'เป็นแหล่งที่มาของเนื้อเรื่องร่วมกับประชุมพงศาวดาร ภาคที่ ๓'],
-            ['อรรถกถา', 'มหาปรินิพพานสูตร', 'อรรถกถาขยายความในมหาปรินิพพานสูตรเรื่องวัชชีธรรม'],
-            ['มหาปรินิพพานสูตร', 'พระพุทธเจ้า', 'พระพุทธเจ้าทรงตรัสแสดงธรรมในมหาปรินิพพานสูตร'],
-            ['มหาปรินิพพานสูตร', 'วัชชีธรรม ๗ ประการ', 'กล่าวถึงวัชชีธรรม ๗ ประการที่เป็นเหตุให้แคว้นวัชชีไม่เสื่อม'],
-            ['ประชุมพงศาวดาร', 'มุขปาฐะ', 'บันทึกเรื่องเล่ามุขปาฐะเกี่ยวกับอุบายทำลายความสามัคคี'],
-            ['พระพุทธเจ้า', 'พระอานนท์', 'พระพุทธเจ้าทรงสนทนาธรรมกับพระอานนท์เรื่องชาววัชชี'],
-            ['พระพุทธเจ้า', 'วัชชีธรรม ๗ ประการ', 'พระพุทธเจ้าทรงแสดงหลักวัชชีธรรม ๗ ประการ'],
-            ['พระอานนท์', 'วัชชีธรรม ๗ ประการ', 'พระอานนท์ทูลตอบพระพุทธเจ้าเกี่ยวกับการปฏิบัติวัชชีธรรมของชาววัชชี'],
-
-            // ตัวละครและสถานที่
-            ['พระเจ้าอชาตศัตรู', 'แคว้นมคธ', 'พระเจ้าอชาตศัตรูทรงเป็นกษัตริย์ปกครองแคว้นมคธ'],
-            ['พระเจ้าอชาตศัตรู', 'กรุงราชคฤห์', 'พระเจ้าอชาตศัตรูประทับ ณ กรุงราชคฤห์ เมืองหลวงแคว้นมคธ'],
-            ['พระเจ้าอชาตศัตรู', 'วัสสการพราหมณ์', 'วัสสการพราหมณ์เป็นปุโรหิตที่ปรึกษาคู่พระทัยของพระเจ้าอชาตศัตรู'],
-            ['พระเจ้าอชาตศัตรู', 'พระเจ้าพิมพิสาร', 'พระเจ้าอชาตศัตรูทรงเป็นพระราชโอรสของพระเจ้าพิมพิสาร'],
-            ['พระเจ้าอชาตศัตรู', 'บรมกษัตริย์', 'พระเจ้าอชาตศัตรูทรงเป็นบรมกษัตริย์ผู้ครองแคว้นมคธ'],
-            ['พระเจ้าอชาตศัตรู', 'นฤบาล', 'นฤบาล เป็นคำไวพจน์เรียกพระมหากษัตริย์เช่นพระเจ้าอชาตศัตรู'],
-            ['พระเจ้าอชาตศัตรู', 'ภูบดี', 'ภูบดี แปลว่า พระมหากษัตริย์ ผู้เป็นใหญ่ในแผ่นดิน'],
-            ['พระเจ้าพิมพิสาร', 'แคว้นมคธ', 'พระเจ้าพิมพิสารทรงเป็นอดีตกษัตริย์แห่งแคว้นมคธ'],
-            ['วัสสการพราหมณ์', 'แคว้นมคธ', 'วัสสการพราหมณ์เป็นมหาอำมาตย์แห่งแคว้นมคธ'],
-            ['วัสสการพราหมณ์', 'ปุโรหิต', 'วัสสการพราหมณ์ดำรงตำแหน่งปุโรหิตที่ปรึกษาราชการ'],
-            ['วัสสการพราหมณ์', 'อุบาย', 'วัสสการพราหมณ์เป็นผู้คิดอุบายทำลายความสามัคคีแทนการทำสงคราม'],
-            ['วัสสการพราหมณ์', 'ปัญญา', 'วัสสการพราหมณ์ใช้ปัญญาและจิตวิทยาเอาชนะแคว้นวัชชี'],
-            ['วัสสการพราหมณ์', 'แกล้งผิดใจ', 'วัสสการพราหมณ์แกล้งทัดทานจนผิดใจกับพระเจ้าอชาตศัตรูตามแผนลับ'],
-            ['วัสสการพราหมณ์', 'เฆี่ยนหลังโกนศีรษะ', 'วัสสการพราหมณ์ยอมถูกเฆี่ยนหลังและโกนศีรษะเพื่อความสมจริงของแผน'],
-            ['วัสสการพราหมณ์', 'ปลอมตัวเป็นคนโทษ', 'วัสสการพราหมณ์ปลอมตัวเป็นคนโทษที่ถูกเนรเทศหนีไปยังกรุงเวสาลี'],
-            ['วัสสการพราหมณ์', 'สอนศิลปวิทยา', 'กษัตริย์ลิจฉวีแต่งตั้งให้วัสสการพราหมณ์เป็นผู้สอนศิลปวิทยาแก่พระกุมาร'],
-            ['วัสสการพราหมณ์', 'ยุยงแตกสามัคคี', 'วัสสการพราหมณ์ใช้วิธีพูดเป่าหูยุยงให้กษัตริย์ลิจฉวีระแวงกันเอง'],
-            ['แคว้นมคธ', 'กรุงราชคฤห์', 'กรุงราชคฤห์เป็นเมืองหลวงของแคว้นมคธ'],
-            ['แคว้นมคธ', 'แม่น้ำคงคา', 'แม่น้ำคงคากั้นพรมแดนระหว่างแคว้นมคธและแคว้นวัชชี'],
-            ['แคว้นมคธ', 'แคว้นวัชชี', 'แคว้นมคธต้องการแผ่อำนาจเข้ายึดครองแคว้นวัชชี'],
-            ['แคว้นวัชชี', 'กรุงเวสาลี', 'กรุงเวสาลีเป็นเมืองหลวงของแคว้นวัชชี'],
-            ['แคว้นวัชชี', 'กษัตริย์ลิจฉวี', 'เหล่ากษัตริย์ลิจฉวีร่วมกันปกครองแคว้นวัชชี'],
-            ['แคว้นวัชชี', 'แม่น้ำคงคา', 'แคว้นวัชชีตั้งอยู่ฝั่งตรงข้ามแม่น้ำคงคากับแคว้นมคธ'],
-            ['แคว้นวัชชี', 'วัชชีธรรม ๗ ประการ', 'แคว้นวัชชีเข้มแข็งเพราะยึดมั่นในวัชชีธรรม ๗ ประการ'],
-            ['กรุงเวสาลี', 'กษัตริย์ลิจฉวี', 'กษัตริย์ลิจฉวีประทับและปกครองบ้านเมือง ณ กรุงเวสาลี'],
-            ['กรุงเวสาลี', 'สัณฐาคาร', 'สัณฐาคารคือหอประชุมกลางเมืองกรุงเวสาลี'],
-            ['กรุงเวสาลี', 'ป้อมปราการ', 'กรุงเวสาลีมีป้อมปราการที่มั่นคงแข็งแรง'],
-            ['กษัตริย์ลิจฉวี', 'สัณฐาคาร', 'กษัตริย์ลิจฉวีใช้สัณฐาคารเป็นที่ประชุมปรึกษาราชการ'],
-            ['กษัตริย์ลิจฉวี', 'ตีกลองนัดประชุม', 'เมื่อมีราชการสำคัญจะตีกลองนัดประชุมกษัตริย์ลิจฉวี'],
-            ['กษัตริย์ลิจฉวี', 'สอนศิลปวิทยา', 'กษัตริย์ลิจฉวีมอบหมายให้วัสสการพราหมณ์สอนศิลปวิทยาแก่โอรส'],
-            ['กษัตริย์ลิจฉวี', 'ทิฐิมานะ', 'กษัตริย์ลิจฉวีเกิดทิฐิมานะถือตัวไม่ยอมลงให้แก่กัน'],
-            ['กษัตริย์ลิจฉวี', 'แตกความสามัคคี', 'กษัตริย์ลิจฉวีหลงเชื่อคำยุยงจนแตกความสามัคคี'],
-
-            // กลอุบายและเหตุการณ์
-            ['แกล้งผิดใจ', 'เฆี่ยนหลังโกนศีรษะ', 'หลังจากแกล้งผิดใจในท้องพระโรงจึงมีรับสั่งให้เฆี่ยนหลังและโกนศีรษะ'],
-            ['เฆี่ยนหลังโกนศีรษะ', 'ปลอมตัวเป็นคนโทษ', 'สภาพถูกเฆี่ยนและโกนศีรษะทำให้ปลอมตัวเป็นคนโทษได้แนบเนียน'],
-            ['ปลอมตัวเป็นคนโทษ', 'กรุงเวสาลี', 'ปลอมตัวเป็นคนโทษเดินทางข้ามแม่น้ำไปยังกรุงเวสาลี'],
-            ['สอนศิลปวิทยา', 'ยุยงแตกสามัคคี', 'อาศัยโอกาสขณะสอนศิลปวิทยาค่อยๆ ยุยงให้พระกุมารแตกความสามัคคี'],
-            ['ยุยงแตกสามัคคี', 'แตกความสามัคคี', 'ผลของอุบายยุยงตลอด ๓ ปีทำให้ชาววัชชีแตกความสามัคคี'],
-            ['ยุยงแตกสามัคคี', 'อุบาย', 'การยุยงแตกสามัคคีคือหัวใจสำคัญของอุบายวัสสการพราหมณ์'],
-            ['แตกความสามัคคี', 'ตีกลองนัดประชุม', 'เมื่อแตกความสามัคคี แม้ตีกลองนัดประชุมก็ไม่มีกษัตริย์เสด็จมา'],
-            ['แตกความสามัคคี', 'ความพินาศ', 'การแตกความสามัคคีนำพาบ้านเมืองไปสู่ความพินาศ'],
-            ['แตกความสามัคคี', 'อยุติธรรม', 'เมื่อแตกความสามัคคี การตัดสินคดีความก็เต็มไปด้วยความอยุติธรรม'],
-            ['ตีกลองนัดประชุม', 'สัณฐาคาร', 'ตีกลองนัดประชุมเพื่อให้กษัตริย์ลิจฉวีมาพร้อมกัน ณ สัณฐาคาร'],
-            ['ตีกลองนัดประชุม', 'ราชทูต', 'วัสสการพราหมณ์ลอบส่งข่าวลับให้แคว้นมคธยกทัพมาเมื่อเห็นว่าไม่มีใครมาประชุม'],
-            ['ป้อมปราการ', 'ไพรี', 'ป้อมปราการที่แข็งแกร่งไม่อาจต้านทานไพรีได้หากคนในชาติแตกสามัคคี'],
-            ['ไพรี', 'ราวี', 'เมื่อไพรี (ข้าศึก) ยกทัพมาราวี กรุงเวสาลีก็พ่ายแพ้อย่างง่ายดาย'],
-            ['ราวี', 'โกลาหล', 'กองทัพมคธยกพลเข้ามาราวีจนเกิดความโกลาหลไปทั่วพระนคร'],
-            ['โกลาหล', 'ความพินาศ', 'ความโกลาหลวุ่นวายจบลงด้วยความพินาศของกรุงเวสาลี'],
-            ['สามัคคีธรรม', 'วัชชีธรรม ๗ ประการ', 'วัชชีธรรม ๗ ประการ ล้วนตั้งอยู่บนพื้นฐานของสามัคคีธรรม'],
-            ['สามัคคีธรรม', 'อัปปะมาท', 'กวีเตือนใจให้ยึดมั่นในสามัคคีธรรมและอัปปะมาท (ความไม่ประมาท)'],
-            ['อัปปะมาท', 'อนุสติ', 'อัปปะมาทและอนุสติเป็นข้อคิดเตือนใจสำคัญในบทส่งท้ายของเรื่อง'],
-            ['อุบาย', 'ปัญญา', 'อุบายอันแยบยลเกิดจากการใช้ปัญญาไตร่ตรองอย่างรอบคอบ'],
-            ['บรมกษัตริย์', 'นฤบาล', 'บรมกษัตริย์ และ นฤบาล ต่างเป็นคำไวพจน์หมายถึงพระราชา'],
-            ['นฤบาล', 'ภูบดี', 'นฤบาล และ ภูบดี ต่างเป็นคำไวพจน์หมายถึงพระมหากษัตริย์'],
-            ['ปุโรหิต', 'ราชทูต', 'ปุโรหิตและราชทูตต่างเป็นข้าราชสำนักผู้มีบทบาทสำคัญในราชการแผ่นดิน'],
-            ['ทิฐิมานะ', 'อยุติธรรม', 'ทิฐิมานะทำให้ผู้ปกครองขาดเหตุผลและเกิดความอยุติธรรมในบ้านเมือง'],
-
-            // คำประพันธ์และฉันทลักษณ์
-            ['คำฉันท์', 'กาพย์', 'เรื่องนี้แต่งด้วยคำฉันท์สลับกับกาพย์ตามขนบวรรณคดีไทย'],
-            ['คำฉันท์', 'ครุ-ลหุ', 'คำฉันท์มีข้อบังคับสำคัญคือการเรียงเสียงหนักเบาที่เรียกว่า ครุ-ลหุ'],
-            ['คำฉันท์', 'อินทรวิเชียรฉันท์ ๑๑', 'อินทรวิเชียรฉันท์ ๑๑ เป็นฉันท์หลักที่ใช้แต่งเรื่องสามัคคีเภทคำฉันท์'],
-            ['คำฉันท์', 'วสันตดิลกฉันท์ ๑๔', 'วสันตดิลกฉันท์ ๑๔ เป็นหนึ่งในฉันท์ที่ไพเราะในเรื่องนี้'],
-            ['คำฉันท์', 'สัททุลวิกกีฬิตฉันท์ ๑๙', 'สัททุลวิกกีฬิตฉันท์ ๑๙ ใช้แต่งบทไหว้ครูและบทแสดงอารมณ์เข้มข้น'],
-            ['คำฉันท์', 'อีทิสังฉันท์ ๒๐', 'อีทิสังฉันท์ ๒๐ ใช้แต่งตอนพระเจ้าอชาตศัตรูทรงกริ้วอย่างรุนแรง'],
-            ['คำฉันท์', 'ภุชงคประยาตฉันท์ ๑๒', 'ภุชงคประยาตฉันท์ ๑๒ ใช้บรรยายลีลาการเคลื่อนไหวอย่างมีจังหวะ'],
-            ['กาพย์', 'กาพย์ฉบัง ๑๖', 'กาพย์ฉบัง ๑๖ นิยมใช้แต่งสลับกับฉันท์เพื่อดำเนินเรื่อง'],
-            ['กาพย์', 'กาพย์สุรางคนางค์ ๒๘', 'กาพย์สุรางคนางค์ ๒๘ ใช้บรรยายฉากการเคลื่อนทัพที่คึกคัก'],
-            ['อินทรวิเชียรฉันท์ ๑๑', 'วสันตดิลกฉันท์ ๑๔', 'ทั้งคู่เป็นฉันท์ยอดนิยมในเรื่องสามัคคีเภทคำฉันท์'],
-            ['สัททุลวิกกีฬิตฉันท์ ๑๙', 'อีทิสังฉันท์ ๒๐', 'เป็นฉันท์ที่มีจำนวนคำมากและมีจังหวะเสียงหนักแน่น'],
-            ['ภุชงคประยาตฉันท์ ๑๒', 'ครุ-ลหุ', 'ภุชงคประยาตฉันท์ ๑๒ มีจังหวะ ลหุ-ครุ-ครุ สลับกันคล้ายงูเลื้อย'],
-            ['กาพย์ฉบัง ๑๖', 'กาพย์สุรางคนางค์ ๒๘', 'ทั้งคู่เป็นกาพย์ที่นายชิต บุรทัต นำมาแต่งสลับกับคำฉันท์']
-        ];
-
-        // สร้าง Adjacency Map และเก็บคำอธิบายของแต่ละคู่คำ
-        const WORD_GRAPH = {};
-        function getPairKey(w1, w2) {
-            return [w1, w2].sort().join('||');
-        }
-        function addConnection(w1, w2, explanation = '') {
-            if (!WORD_GRAPH[w1]) WORD_GRAPH[w1] = new Set();
-            if (!WORD_GRAPH[w2]) WORD_GRAPH[w2] = new Set();
-            if (w1 !== w2) {
-                WORD_GRAPH[w1].add(w2);
-                WORD_GRAPH[w2].add(w1);
-                if (explanation) {
-                    PAIR_EXPLANATIONS[getPairKey(w1, w2)] = explanation;
-                }
-            }
-        }
-        RAW_RELATIONS.forEach(([a, b, exp]) => addConnection(a, b, exp));
-
-        const ALL_WORDS = Object.keys(WORD_GRAPH);
-
-        /**
-         * ============================================================================
-         * 3. สถานะของเกมและข้อมูลผู้เล่น (GAME STATE & LOCAL STORAGE)
-         * ============================================================================
-         */
-        let playerData = {
-            name: 'ผู้เล่น',
-            bestScore: 0,
-            totalWordsConnected: 0
-        };
-
-        let gameConfig = {
-            mode: 'practice',      // 'practice' | 'timed' | 'versus'
-            difficulty: 'easy'     // 'easy' | 'medium' | 'hard'
-        };
-
-        let gameState = {
-            isPlaying: false,
-            currentWord: '',
-            wordChain: [],
-            score: 0,
-            correctCount: 0,
-            wrongCount: 0,
-            hearts: 3,
-            maxHearts: 3,
-            timeLeft: 0,
-            elapsedSeconds: 0,
-            timerInterval: null,
-            hardHintsLeft: 2,
-            // สำหรับโหมดแข่งขัน 2 คน
-            versus: {
-                turn: 1, // 1 หรือ 2
-                p1: { name: 'ผู้เล่น 1', score: 0, hearts: 3 },
-                p2: { name: 'ผู้เล่น 2', score: 0, hearts: 3 }
-            }
-        };
-
-        // โหลดข้อมูลจาก localStorage (แยกคีย์สำหรับฉบับสามัคคีเภทคำฉันท์)
-        function loadSavedData() {
-            try {
-                const savedProfile = localStorage.getItem('samakkhiphet_profile');
-                if (savedProfile) {
-                    playerData = { ...playerData, ...JSON.parse(savedProfile) };
-                }
-            } catch (e) { }
-
-            updatePlayerUI();
-
-            // สร้างข้อมูลอันดับตัวอย่างเริ่มต้นถ้ายังไม่มี
-            if (!localStorage.getItem('samakkhiphet_leaderboard')) {
-                const defaultBoard = [
-                    { name: 'วัสสการยอดกุนซือ', score: 180, mode: 'จับเวลา - ปานกลาง', date: 'วันนี้' },
-                    { name: 'ปราชญ์แห่งเวสาลี', score: 150, mode: 'ฝึกซ้อม - ยาก', date: 'วันนี้' },
-                    { name: 'กวีเอกคำฉันท์', score: 120, mode: 'จับเวลา - ง่าย', date: 'เมื่อวาน' },
-                    { name: 'ศิษย์นายชิต บุรทัต', score: 90, mode: 'ฝึกซ้อม - ปานกลาง', date: 'เมื่อวาน' },
-                    { name: 'ผู้พิทักษ์วัชชีธรรม', score: 60, mode: 'ฝึกซ้อม - ง่าย', date: '2 วันที่แล้ว' }
-                ];
-                localStorage.setItem('samakkhiphet_leaderboard', JSON.stringify(defaultBoard));
-            }
-        }
-
-        function updatePlayerUI() {
-            document.getElementById('home-player-name').textContent = playerData.name;
-            document.getElementById('summary-player-label').textContent = playerData.name;
-            document.getElementById('hud-player-name').textContent = playerData.name;
-            document.getElementById('profile-name-input').value = playerData.name;
-            document.getElementById('stat-best-score').textContent = playerData.bestScore;
-            document.getElementById('stat-total-words').textContent = playerData.totalWordsConnected;
-            document.getElementById('input-p1-name').value = playerData.name;
-        }
-
-        function saveProfile() {
-            playSound('click');
-            const inputVal = document.getElementById('profile-name-input').value.trim();
-            if (inputVal) {
-                playerData.name = inputVal;
-                localStorage.setItem('samakkhiphet_profile', JSON.stringify(playerData));
-                updatePlayerUI();
-            }
-            closeModal('modal-profile');
-        }
-
-        /**
-         * ============================================================================
-         * 4. การนำทางหน้าจอและหน้าต่าง Modal (NAVIGATION & MODALS)
-         * ============================================================================
-         */
-        function showScreen(screenId) {
-            playSound('click');
-            if (gameState.timerInterval) {
-                clearInterval(gameState.timerInterval);
-                gameState.timerInterval = null;
-            }
-            ['screen-home', 'screen-mode', 'screen-game', 'screen-summary'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            const target = document.getElementById(screenId);
-            target.classList.remove('hidden');
-        }
-
-        function openModal(modalId) {
-            playSound('click');
-            document.getElementById(modalId).classList.remove('hidden');
-        }
-
-        function closeModal(modalId) {
-            playSound('click');
-            document.getElementById(modalId).classList.add('hidden');
-        }
-
-        function goToModeSelection() {
-            updateModeSelectionUI();
-            showScreen('screen-mode');
-        }
-
-        function selectMode(mode) {
-            playSound('click');
-            gameConfig.mode = mode;
-            updateModeSelectionUI();
-        }
-
-        function selectDifficulty(diff) {
-            playSound('click');
-            gameConfig.difficulty = diff;
-            updateModeSelectionUI();
-        }
-
-        function updateModeSelectionUI() {
-            // อัปเดตการ์ดโหมด
-            ['practice', 'timed', 'versus'].forEach(m => {
-                const el = document.getElementById(`card-mode-${m}`);
-                if (m === gameConfig.mode) {
-                    el.classList.add('border-amber-400', 'bg-purple-900/60', 'shadow-lg', 'shadow-amber-500/15');
-                    el.classList.remove('border-transparent');
-                } else {
-                    el.classList.remove('border-amber-400', 'bg-purple-900/60', 'shadow-lg', 'shadow-amber-500/15');
-                    el.classList.add('border-transparent');
-                }
-            });
-
-            // แสดง/ซ่อนกล่องชื่อผู้เล่น 2 คน
-            const versusBox = document.getElementById('versus-players-box');
-            if (gameConfig.mode === 'versus') {
-                versusBox.classList.remove('hidden');
-            } else {
-                versusBox.classList.add('hidden');
-            }
-
-            // อัปเดตการ์ดความยาก
-            ['easy', 'medium', 'hard'].forEach(d => {
-                const el = document.getElementById(`card-diff-${d}`);
-                if (d === gameConfig.difficulty) {
-                    el.classList.add('border-amber-400', 'bg-purple-900/60');
-                    el.classList.remove('border-transparent');
-                } else {
-                    el.classList.remove('border-amber-400', 'bg-purple-900/60');
-                    el.classList.add('border-transparent');
-                }
-            });
-
-            // ข้อความสรุปกติกาด้านล่าง
-            const descEl = document.getElementById('summary-mode-desc');
-            if (gameConfig.mode === 'timed') {
-                descEl.textContent = 'จับเวลา 60 วินาที • มี 3 โอกาส';
-            } else if (gameConfig.mode === 'versus') {
-                descEl.textContent = 'ผลัดกันตอบ • ฝ่ายละ 3 โอกาส';
-            } else {
-                descEl.textContent = 'มี 3 โอกาส (หัวใจ 3 ดวง)';
-            }
-        }
-
-        /**
-         * ============================================================================
-         * 5. ระบบการเล่นเกมหลัก (CORE GAMEPLAY ENGINE)
-         * ============================================================================
-         */
-        function getModeNameThai(mode) {
-            return { practice: 'ฝึกซ้อม', timed: 'จับเวลา', versus: 'แข่งขัน' }[mode] || 'ฝึกซ้อม';
-        }
-        function getDiffNameThai(diff) {
-            return { easy: 'ง่าย', medium: 'ปานกลาง', hard: 'ยาก' }[diff] || 'ง่าย';
-        }
-
-        function startGame() {
-            playSound('click');
-            if (gameState.timerInterval) clearInterval(gameState.timerInterval);
-
-            // สุ่มคำเริ่มต้นที่มีคำเชื่อมโยงอย่างน้อย 2 คำขึ้นไป
-            const goodStartWords = ALL_WORDS.filter(w => WORD_GRAPH[w].size >= 2);
-            const initialWord = goodStartWords[Math.floor(Math.random() * goodStartWords.length)];
-
-            const p1Name = document.getElementById('input-p1-name').value.trim() || playerData.name || 'ผู้เล่น 1';
-            const p2Name = document.getElementById('input-p2-name').value.trim() || 'ผู้เล่น 2';
-
-            gameState = {
-                isPlaying: true,
-                currentWord: initialWord,
-                wordChain: [initialWord],
-                score: 0,
-                correctCount: 0,
-                wrongCount: 0,
-                hearts: 3,
-                maxHearts: 3,
-                timeLeft: 0,
-                elapsedSeconds: 0,
-                timerInterval: null,
-                hardHintsLeft: 2,
-                versus: {
-                    turn: 1,
-                    p1: { name: p1Name, score: 0, hearts: 3 },
-                    p2: { name: p2Name, score: 0, hearts: 3 }
-                }
-            };
-
-            // ตั้งค่า UI หน้าเล่นเกม
-            document.getElementById('gameplay-mode-badge').textContent =
-                `${getModeNameThai(gameConfig.mode)} - ${getDiffNameThai(gameConfig.difficulty)}`;
-
-            const hudSingle = document.getElementById('hud-single');
-            const hudVersus = document.getElementById('hud-versus');
-
-            if (gameConfig.mode === 'versus') {
-                hudSingle.classList.add('hidden');
-                hudVersus.classList.remove('hidden');
-                hudVersus.classList.add('grid');
-                document.getElementById('vp1-name').textContent = p1Name;
-                document.getElementById('vp2-name').textContent = p2Name;
-            } else {
-                hudSingle.classList.remove('hidden');
-                hudVersus.classList.add('hidden');
-                hudVersus.classList.remove('grid');
-            }
-
-            // ซ่อนข้อความแจ้งเตือน
-            const fb = document.getElementById('feedback-message');
-            const fbFact = document.getElementById('feedback-fact');
-            fb.classList.add('opacity-0');
-            fbFact.classList.add('opacity-0');
-
-            // แสดงหน้าจอเกม
-            ['screen-home', 'screen-mode', 'screen-summary'].forEach(id => document.getElementById(id).classList.add('hidden'));
-            document.getElementById('screen-game').classList.remove('hidden');
-
-            updateGameplayHUD();
-            renderWordChain();
-            setupQuestionForCurrentWord();
-            startTimerSystem();
-        }
-
-        function startTimerSystem() {
-            const timerBox = document.getElementById('hud-timer-box');
-            const timerVal = document.getElementById('hud-timer-val');
-
-            // กำหนดเวลาเริ่มต้นตามโหมด/ความยาก
-            if (gameConfig.mode === 'timed') {
-                gameState.timeLeft = 60;
-                timerBox.classList.remove('hidden');
-                timerBox.classList.add('flex');
-                timerVal.textContent = gameState.timeLeft;
-            } else if (gameConfig.difficulty === 'medium') {
-                gameState.timeLeft = 10;
-                timerBox.classList.remove('hidden');
-                timerBox.classList.add('flex');
-                timerVal.textContent = gameState.timeLeft;
-            } else if (gameConfig.difficulty === 'hard') {
-                gameState.timeLeft = 8;
-                timerBox.classList.remove('hidden');
-                timerBox.classList.add('flex');
-                timerVal.textContent = gameState.timeLeft;
-            } else {
-                timerBox.classList.add('hidden');
-                timerBox.classList.remove('flex');
-            }
-
-            gameState.timerInterval = setInterval(() => {
-                if (!gameState.isPlaying) return;
-                gameState.elapsedSeconds++;
-
-                if (gameConfig.mode === 'timed' || gameConfig.difficulty === 'medium' || gameConfig.difficulty === 'hard') {
-                    gameState.timeLeft--;
-                    timerVal.textContent = Math.max(0, gameState.timeLeft);
-
-                    if (gameState.timeLeft <= 3) {
-                        timerVal.classList.add('text-rose-500', 'animate-pulse');
-                        timerVal.classList.remove('text-amber-400');
-                    } else {
-                        timerVal.classList.remove('text-rose-500', 'animate-pulse');
-                        timerVal.classList.add('text-amber-400');
-                    }
-
-                    if (gameState.timeLeft <= 0) {
-                        if (gameConfig.mode === 'timed') {
-                            // หมดเวลา 60 วินาที จบเกมทันที
-                            endGame();
-                        } else {
-                            // หมดเวลาต่อข้อในระดับปานกลาง/ยาก
-                            handleWrongAnswer('หมดเวลา! เสีย 1 โอกาส');
-                            if (gameState.isPlaying) {
-                                gameState.timeLeft = gameConfig.difficulty === 'medium' ? 10 : 8;
-                                timerVal.textContent = gameState.timeLeft;
-                            }
-                        }
-                    }
-                }
-            }, 1000);
-        }
-
-        function updateGameplayHUD() {
-            if (gameConfig.mode === 'versus') {
-                const v = gameState.versus;
-                document.getElementById('vp1-score').textContent = v.p1.score;
-                document.getElementById('vp2-score').textContent = v.p2.score;
-
-                document.getElementById('vp1-hearts').innerHTML = renderHeartsHTML(v.p1.hearts, 3);
-                document.getElementById('vp2-hearts').innerHTML = renderHeartsHTML(v.p2.hearts, 3);
-
-                const p1Card = document.getElementById('versus-p1-card');
-                const p2Card = document.getElementById('versus-p2-card');
-                const p1Badge = document.getElementById('vp1-turn-badge');
-                const p2Badge = document.getElementById('vp2-turn-badge');
-
-                if (v.turn === 1) {
-                    p1Card.className = 'p-2.5 sm:p-3.5 rounded-xl border-2 border-amber-400 bg-purple-900/60 transition-all min-w-0';
-                    p2Card.className = 'p-2.5 sm:p-3.5 rounded-xl border-2 border-transparent bg-[#1a0c36]/60 opacity-75 transition-all min-w-0';
-                    p1Badge.classList.remove('hidden');
-                    p2Badge.classList.add('hidden');
-                } else {
-                    p2Card.className = 'p-2.5 sm:p-3.5 rounded-xl border-2 border-pink-400 bg-purple-900/60 transition-all min-w-0';
-                    p1Card.className = 'p-2.5 sm:p-3.5 rounded-xl border-2 border-transparent bg-[#1a0c36]/60 opacity-75 transition-all min-w-0';
-                    p2Badge.classList.remove('hidden');
-                    p1Badge.classList.add('hidden');
-                }
-            } else {
-                document.getElementById('hud-score').textContent = gameState.score;
-                document.getElementById('hud-correct').textContent = gameState.correctCount;
-                document.getElementById('hud-wrong').textContent = gameState.wrongCount;
-                document.getElementById('hud-hearts').innerHTML = renderHeartsHTML(gameState.hearts, gameState.maxHearts);
-            }
-        }
-
-        function renderHeartsHTML(current, max) {
-            let html = '';
-            for (let i = 0; i < max; i++) {
-                if (i < current) {
-                    html += '<i class="fa-solid fa-heart text-rose-500"></i>';
-                } else {
-                    html += '<i class="fa-regular fa-heart text-purple-400/40"></i>';
-                }
-            }
-            return html;
-        }
-
-        function renderWordChain() {
-            const container = document.getElementById('word-chain-container');
-            container.innerHTML = '';
-
-            // แสดงสายโซ่คำศัพท์ล่าสุด (สูงสุด 8 คำล่าสุดเพื่อให้ดูสะอาดตาเหมือนในคลิป)
-            const recentWords = gameState.wordChain.slice(-8);
-            recentWords.forEach((word, index) => {
-                const isLast = index === recentWords.length - 1;
-                const badge = document.createElement('span');
-                badge.className = isLast
-                    ? 'shrink-0 px-3.5 py-1 rounded-full bg-purple-600/80 border border-purple-300/60 text-white text-xs sm:text-sm font-bold shadow-sm'
-                    : 'shrink-0 px-3 py-1 rounded-full bg-[#2b1554]/80 border border-purple-500/30 text-purple-200 text-xs sm:text-sm font-medium';
-                badge.textContent = word;
-                container.appendChild(badge);
-
-                if (!isLast) {
-                    const arrow = document.createElement('i');
-                    arrow.className = 'fa-solid fa-arrow-right text-purple-400/60 text-xs shrink-0';
-                    container.appendChild(arrow);
-                }
-            });
-
-            // เลื่อนไปขวาสุดอัตโนมัติ
-            container.scrollLeft = container.scrollWidth;
-        }
-
-        function setupQuestionForCurrentWord() {
-            const wordEl = document.getElementById('current-word-display');
-            // รีเซ็ตแอนิเมชันคำศัพท์
-            wordEl.classList.remove('animate-word-slide');
-            void wordEl.offsetWidth;
-            wordEl.textContent = gameState.currentWord;
-            // ปรับขนาดฟอนต์อัตโนมัติสำหรับคำศัพท์ที่ยาว
-            if (gameState.currentWord.length >= 16) {
-                wordEl.className = 'text-2xl min-[400px]:text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-wide drop-shadow-md animate-word-slide break-words';
-            } else {
-                wordEl.className = 'text-3xl min-[400px]:text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-wide drop-shadow-md animate-word-slide break-words';
-            }
-
-            const choicesGrid = document.getElementById('choices-grid');
-            const hardArea = document.getElementById('hard-input-area');
-
-            if (gameConfig.difficulty === 'hard') {
-                choicesGrid.classList.add('hidden');
-                hardArea.classList.remove('hidden');
-                hardArea.classList.add('flex');
-                const input = document.getElementById('typed-word-input');
-                input.value = '';
-                document.getElementById('hard-hint-display').classList.add('hidden');
-                setTimeout(() => input.focus(), 50);
-            } else {
-                hardArea.classList.add('hidden');
-                hardArea.classList.remove('flex');
-                choicesGrid.classList.remove('hidden');
-                generateFourChoices();
-            }
-        }
-
-        function generateFourChoices() {
-            const current = gameState.currentWord;
-            const neighbors = Array.from(WORD_GRAPH[current] || []);
-
-            // พยายามเลือกคำเชื่อมโยงที่ยังไม่เคยใช้ในสายโซ่ก่อน (ถ้าใช้หมดแล้วให้สุ่มจากเพื่อนบ้านทั้งหมด)
-            let validCandidates = neighbors.filter(w => !gameState.wordChain.includes(w));
-            if (validCandidates.length === 0) {
-                validCandidates = neighbors;
-            }
-
-            const correctChoice = validCandidates[Math.floor(Math.random() * validCandidates.length)];
-
-            // สุ่มตัวลวง 3 คำที่ "ไม่ได้" เชื่อมโยงโดยตรงกับคำปัจจุบัน
-            const distractors = [];
-            const shuffledAll = [...ALL_WORDS].sort(() => Math.random() - 0.5);
-            for (const candidate of shuffledAll) {
-                if (distractors.length >= 3) break;
-                if (
-                    candidate !== current &&
-                    candidate !== correctChoice &&
-                    !WORD_GRAPH[current].has(candidate)
-                ) {
-                    distractors.push(candidate);
-                }
-            }
-
-            const options = [correctChoice, ...distractors].sort(() => Math.random() - 0.5);
-
-            const grid = document.getElementById('choices-grid');
-            grid.innerHTML = '';
-
-            options.forEach(opt => {
-                const btn = document.createElement('button');
-                btn.className = 'btn-blue min-h-[3.75rem] sm:min-h-[4.5rem] py-3 sm:py-5 px-2.5 sm:px-3.5 rounded-2xl font-bold text-sm sm:text-base md:text-lg text-white text-center cursor-pointer shadow-md leading-snug flex items-center justify-center break-words';
-                btn.textContent = opt;
-                btn.onclick = () => handleChoiceClick(opt, correctChoice, btn);
-                grid.appendChild(btn);
-            });
-        }
-
-        function handleChoiceClick(selectedWord, correctWord, btnElement) {
-            if (!gameState.isPlaying) return;
-
-            if (selectedWord === correctWord || WORD_GRAPH[gameState.currentWord].has(selectedWord)) {
-                handleCorrectAnswer(selectedWord);
-            } else {
-                // เอฟเฟกต์ปุ่มสั่นเมื่อเลือกผิด
-                btnElement.classList.remove('btn-blue');
-                btnElement.classList.add('bg-rose-600', 'animate-shake');
-                setTimeout(() => {
-                    btnElement.classList.remove('bg-rose-600', 'animate-shake');
-                    btnElement.classList.add('btn-blue');
-                }, 450);
-
-                handleWrongAnswer('ยังไม่เชื่อมโยงกันในเรื่องสามัคคีเภท! เสีย 1 โอกาส');
-            }
-        }
-
-        function submitTypedWord(e) {
-            e.preventDefault();
-            if (!gameState.isPlaying) return;
-
-            const input = document.getElementById('typed-word-input');
-            const rawTyped = input.value.trim();
-            if (!rawTyped) return;
-
-            // รองรับการค้นหาคำศัพท์ที่พิมพ์ย่อหรือใกล้เคียงในคลังคำสามัคคีเภทคำฉันท์
-            const matchedWord = resolveTypedLiteratureWord(rawTyped);
-
-            if (matchedWord === gameState.currentWord) {
-                showFeedback('ห้ามพิมพ์คำซ้ำกับคำโจทย์!', false);
-                playSound('wrong');
-                return;
-            }
-
-            if (gameState.wordChain.includes(matchedWord)) {
-                showFeedback(`คำว่า "${matchedWord}" ถูกเชื่อมไปแล้วในรอบนี้!`, false);
-                playSound('wrong');
-                return;
-            }
-
-            const neighbors = WORD_GRAPH[gameState.currentWord] || new Set();
-            const isDirectMatch = neighbors.has(matchedWord);
-            const isCompoundMatch = checkThaiCompoundConnection(gameState.currentWord, matchedWord);
-
-            if (isDirectMatch || isCompoundMatch) {
-                if (!WORD_GRAPH[matchedWord] || WORD_GRAPH[matchedWord].size === 0) {
-                    const fallbackLinks = ALL_WORDS.sort(() => Math.random() - 0.5).slice(0, 4);
-                    fallbackLinks.forEach(fl => addConnection(matchedWord, fl, 'เชื่อมโยงในเนื้อเรื่องสามัคคีเภทคำฉันท์'));
-                }
-                handleCorrectAnswer(matchedWord);
-            } else {
-                input.classList.add('border-rose-500', 'animate-shake');
-                setTimeout(() => input.classList.remove('border-rose-500', 'animate-shake'), 450);
-                handleWrongAnswer(`"${rawTyped}" ยังไม่เชื่อมโยงกับ "${gameState.currentWord}"`);
-            }
-        }
-
-        // ฟังก์ชันช่วยจับคู่คำที่ผู้เล่นพิมพ์ (เช่น พิมพ์ "อินทรวิเชียรฉันท์" ให้ตรงกับ "อินทรวิเชียรฉันท์ ๑๑")
-        function resolveTypedLiteratureWord(typed) {
-            if (WORD_GRAPH[typed]) return typed;
-            const neighbors = Array.from(WORD_GRAPH[gameState.currentWord] || []);
-            for (const nb of neighbors) {
-                if (nb.includes(typed) && typed.length >= 4) return nb;
-            }
-            for (const w of ALL_WORDS) {
-                if (w.includes(typed) && typed.length >= 5) return w;
-            }
-            return typed;
-        }
-
-        // ระบบตรวจจับความเชื่อมโยงของคำประสมภาษาไทยเพิ่มเติมสำหรับโหมดยาก
-        function checkThaiCompoundConnection(wordA, wordB) {
-            if (wordB.length < 2) return false;
-            if (wordA.length >= 3 && wordB.includes(wordA)) return true;
-            if (wordB.length >= 3 && wordA.includes(wordB)) return true;
-            return false;
-        }
-
-        function useHardHint() {
-            if (gameState.hardHintsLeft <= 0) return;
-            playSound('click');
-            gameState.hardHintsLeft--;
-
-            const btnHint = document.getElementById('btn-hard-hint');
-            btnHint.innerHTML = `<i class="fa-solid fa-lightbulb mr-1"></i>ขอคำใบ้ (เหลือ ${gameState.hardHintsLeft} ครั้ง)`;
-            if (gameState.hardHintsLeft === 0) {
-                btnHint.classList.add('opacity-40', 'pointer-events-none');
-            }
-
-            const neighbors = Array.from(WORD_GRAPH[gameState.currentWord] || []);
-            const sample = neighbors[Math.floor(Math.random() * neighbors.length)] || 'คำที่เกี่ยวข้อง';
-            const def = WORD_DEFINITIONS[sample] || '';
-            const hintBox = document.getElementById('hard-hint-display');
-            hintBox.innerHTML = `💡 คำใบ้: ขึ้นต้นด้วย <strong>"${sample.slice(0, 2)}..."</strong> (${def})`;
-            hintBox.classList.remove('hidden');
-        }
-
-        function handleCorrectAnswer(nextWord) {
-            playSound('correct');
-
-            const prevWord = gameState.currentWord;
-            const relationFact = PAIR_EXPLANATIONS[getPairKey(prevWord, nextWord)] || WORD_DEFINITIONS[nextWord] || '';
-
-            gameState.correctCount++;
-            gameState.score += 10;
-            gameState.currentWord = nextWord;
-            gameState.wordChain.push(nextWord);
-
-            // รีเซ็ตเวลารายข้อในระดับปานกลางและยาก
-            if (gameConfig.mode !== 'timed') {
-                if (gameConfig.difficulty === 'medium') gameState.timeLeft = 10;
-                if (gameConfig.difficulty === 'hard') gameState.timeLeft = 8;
-                document.getElementById('hud-timer-val').textContent = gameState.timeLeft;
-            }
-
-            // อัปเดตคะแนนโหมดแข่งขัน 2 คน
-            if (gameConfig.mode === 'versus') {
-                const v = gameState.versus;
-                if (v.turn === 1) {
-                    v.p1.score += 10;
-                    v.turn = 2;
-                } else {
-                    v.p2.score += 10;
-                    v.turn = 1;
-                }
-            }
-
-            showFeedback('ถูกต้อง! +10 คะแนน', true, relationFact);
-            updateGameplayHUD();
-            renderWordChain();
-            setupQuestionForCurrentWord();
-        }
-
-        function handleWrongAnswer(msg) {
-            playSound('wrong');
-            gameState.wrongCount++;
-
-            const promptCard = document.getElementById('prompt-card');
-            promptCard.classList.add('animate-shake');
-            setTimeout(() => promptCard.classList.remove('animate-shake'), 450);
-
-            showFeedback(msg, false, '');
-
-            if (gameConfig.mode === 'versus') {
-                const v = gameState.versus;
-                if (v.turn === 1) {
-                    v.p1.hearts--;
-                    if (v.p1.hearts <= 0) {
-                        updateGameplayHUD();
-                        setTimeout(() => endGame(), 600);
-                        return;
-                    }
-                    v.turn = 2;
-                } else {
-                    v.p2.hearts--;
-                    if (v.p2.hearts <= 0) {
-                        updateGameplayHUD();
-                        setTimeout(() => endGame(), 600);
-                        return;
-                    }
-                    v.turn = 1;
-                }
-                updateGameplayHUD();
-            } else {
-                gameState.hearts--;
-                updateGameplayHUD();
-                if (gameState.hearts <= 0) {
-                    setTimeout(() => endGame(), 600);
-                }
-            }
-        }
-
-        function showFeedback(text, isSuccess, factText = '') {
-            const fb = document.getElementById('feedback-message');
-            const fbFact = document.getElementById('feedback-fact');
-            fb.textContent = text;
-            fb.className = isSuccess
-                ? 'text-xs sm:text-base font-bold text-emerald-400 transition-all duration-200 opacity-100'
-                : 'text-xs sm:text-base font-bold text-rose-400 transition-all duration-200 opacity-100';
-
-            if (factText) {
-                fbFact.innerHTML = `<i class="fa-solid fa-sparkles text-amber-400 mr-1"></i>${factText}`;
-                fbFact.classList.remove('opacity-0');
-                fbFact.classList.add('opacity-100');
-            } else {
-                fbFact.classList.add('opacity-0');
-                fbFact.classList.remove('opacity-100');
-            }
-        }
-
-        function confirmExitToHome() {
-            gameState.isPlaying = false;
-            showScreen('screen-home');
-        }
-
-        /**
-         * ============================================================================
-         * 6. ระบบจบเกมและสรุปผลคะแนน (END GAME & LEADERBOARD)
-         * ============================================================================
-         */
-        function endGame() {
-            if (!gameState.isPlaying && document.getElementById('screen-summary').classList.contains('hidden') === false) return;
-            gameState.isPlaying = false;
-            if (gameState.timerInterval) {
-                clearInterval(gameState.timerInterval);
-                gameState.timerInterval = null;
-            }
-            playSound('gameover');
-
-            // อัปเดตสถิติผู้เล่น
-            playerData.totalWordsConnected += gameState.correctCount;
-            if (gameState.score > playerData.bestScore) {
-                playerData.bestScore = gameState.score;
-            }
-            localStorage.setItem('samakkhiphet_profile', JSON.stringify(playerData));
-            updatePlayerUI();
-
-            // บันทึกลงกระดานอันดับ (ถ้าได้คะแนน > 0)
-            if (gameState.score > 0 && gameConfig.mode !== 'versus') {
-                saveToLeaderboard({
-                    name: playerData.name,
-                    score: gameState.score,
-                    mode: `${getModeNameThai(gameConfig.mode)} - ${getDiffNameThai(gameConfig.difficulty)}`,
-                    date: 'เมื่อสักครู่'
-                });
-            }
-
-            // แสดงข้อมูลหน้าสรุปผล
-            document.getElementById('summary-subtitle').textContent = `จบการ${getModeNameThai(gameConfig.mode)} • สามัคคีเภทคำฉันท์`;
-            document.getElementById('summary-total-score').textContent = gameState.score;
-            document.getElementById('summary-correct').textContent = gameState.correctCount;
-            document.getElementById('summary-wrong').textContent = gameState.wrongCount;
-            document.getElementById('summary-time').textContent = gameState.elapsedSeconds;
-
-            // จัดการแสดงผลผู้ชนะในโหมดแข่งขัน 2 คน
-            const vsWinnerBox = document.getElementById('summary-versus-winner');
-            if (gameConfig.mode === 'versus') {
-                const v = gameState.versus;
-                vsWinnerBox.classList.remove('hidden');
-                document.getElementById('sum-vp1-name').textContent = v.p1.name;
-                document.getElementById('sum-vp1-score').textContent = v.p1.score;
-                document.getElementById('sum-vp2-name').textContent = v.p2.name;
-                document.getElementById('sum-vp2-score').textContent = v.p2.score;
-
-                let winText = '';
-                if (v.p1.hearts <= 0) winText = `🏆 ${v.p2.name} เป็นฝ่ายชนะ!`;
-                else if (v.p2.hearts <= 0) winText = `🏆 ${v.p1.name} เป็นฝ่ายชนะ!`;
-                else if (v.p1.score > v.p2.score) winText = `🏆 ${v.p1.name} ชนะด้วยคะแนนที่เหนือกว่า!`;
-                else if (v.p2.score > v.p1.score) winText = `🏆 ${v.p2.name} ชนะด้วยคะแนนที่เหนือกว่า!`;
-                else winText = '🤝 เสมอกันอย่างสมศักดิ์ศรี!';
-
-                document.getElementById('versus-winner-text').textContent = winText;
-            } else {
-                vsWinnerBox.classList.add('hidden');
-            }
-
-            // คำนวณฉายาปราชญ์วรรณคดี
-            let rankTitle = 'ศิษย์ใหม่แห่งเวสาลี 📜';
-            if (gameState.score >= 150) rankTitle = 'ปรมาจารย์แห่งสามัคคีเภทคำฉันท์ 👑';
-            else if (gameState.score >= 100) rankTitle = 'ยอดกุนซือแห่งแคว้นมคธ 💎';
-            else if (gameState.score >= 60) rankTitle = 'ปราชญ์ผู้พิทักษ์วัชชีธรรม ⚡';
-            else if (gameState.score >= 30) rankTitle = 'นักเลงคำฉันท์ดาวรุ่ง ✨';
-            document.getElementById('summary-rank-title').textContent = rankTitle;
-
-            // แสดงรายการสายโซ่คำศัพท์ทั้งหมด
-            document.getElementById('summary-chain-count').textContent = gameState.wordChain.length;
-            const chainList = document.getElementById('summary-chain-list');
-            chainList.innerHTML = gameState.wordChain
-                .map((w, idx) => `<span class="px-2.5 py-1 rounded-lg bg-purple-800/70 border border-purple-500/30 text-xs text-purple-100">${idx > 0 ? '➔ ' : ''}${w}</span>`)
-                .join('');
-
-            ['screen-home', 'screen-mode', 'screen-game'].forEach(id => document.getElementById(id).classList.add('hidden'));
-            document.getElementById('screen-summary').classList.remove('hidden');
-        }
-
-        function saveToLeaderboard(entry) {
-            try {
-                const list = JSON.parse(localStorage.getItem('samakkhiphet_leaderboard') || '[]');
-                list.push(entry);
-                list.sort((a, b) => b.score - a.score);
-                localStorage.setItem('samakkhiphet_leaderboard', JSON.stringify(list.slice(0, 10)));
-            } catch (e) { }
-        }
-
-        function openLeaderboard() {
-            const container = document.getElementById('leaderboard-list');
-            const list = JSON.parse(localStorage.getItem('samakkhiphet_leaderboard') || '[]');
-
-            container.innerHTML = list.map((item, idx) => {
-                let rankBadge = `<span class="w-7 h-7 rounded-full bg-purple-800 text-purple-200 font-bold text-xs flex items-center justify-center">${idx + 1}</span>`;
-                if (idx === 0) rankBadge = `<span class="w-7 h-7 rounded-full bg-amber-400 text-purple-950 font-extrabold text-sm flex items-center justify-center shadow">1</span>`;
-                if (idx === 1) rankBadge = `<span class="w-7 h-7 rounded-full bg-slate-300 text-slate-900 font-extrabold text-sm flex items-center justify-center">2</span>`;
-                if (idx === 2) rankBadge = `<span class="w-7 h-7 rounded-full bg-amber-700 text-amber-100 font-extrabold text-sm flex items-center justify-center">3</span>`;
-
-                return `
-                    <div class="flex items-center justify-between bg-[#1b0c38]/85 border border-purple-500/20 px-4 py-3 rounded-2xl">
-                        <div class="flex items-center gap-3">
-                            ${rankBadge}
-                            <div>
-                                <div class="font-bold text-white text-sm sm:text-base">${item.name}</div>
-                                <div class="text-[11px] text-purple-300/75">${item.mode} • ${item.date}</div>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-lg font-extrabold text-amber-400">${item.score}</span>
-                            <span class="text-[11px] text-purple-200 block -mt-1">คะแนน</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            openModal('modal-leaderboard');
-        }
-
-        function openWordBank() {
-            document.getElementById('wordbank-total-count').textContent = ALL_WORDS.length;
-            document.getElementById('wordbank-detail-box').classList.add('hidden');
-            const container = document.getElementById('wordbank-content');
-
-            container.innerHTML = Object.entries(WORD_CATEGORIES).map(([catName, words]) => `
-                <div class="bg-[#1b0c38]/80 p-3.5 sm:p-4 rounded-2xl border border-purple-500/20">
-                    <h4 class="font-bold text-pink-400 text-sm sm:text-base mb-2.5 flex items-center justify-between">
-                        <span>${catName}</span>
-                        <span class="text-xs font-normal text-purple-300">${words.length} คำ</span>
-                    </h4>
-                    <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                        ${words.map(w => `<button type="button" onclick="inspectWordInBank('${w}')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-purple-900/70 hover:bg-amber-500/30 hover:border-amber-400 text-purple-100 text-xs sm:text-sm border border-purple-500/25 transition cursor-pointer">${w}</button>`).join('')}
-                    </div>
-                </div>
-            `).join('');
-
-            openModal('modal-wordbank');
-        }
-
-        function inspectWordInBank(word) {
-            playSound('click');
-            const detailBox = document.getElementById('wordbank-detail-box');
-            document.getElementById('wb-selected-word').textContent = `📌 ${word}`;
-            document.getElementById('wb-selected-desc').textContent = WORD_DEFINITIONS[word] || 'คำศัพท์สำคัญในเรื่องสามัคคีเภทคำฉันท์';
-
-            const links = Array.from(WORD_GRAPH[word] || []);
-            document.getElementById('wb-selected-links').innerHTML =
-                `<span class="text-xs text-amber-300 font-semibold mr-1 self-center">เชื่อมโยงกับ:</span>` +
-                links.map(l => `<span class="px-2 py-0.5 rounded-md bg-purple-800/80 text-white text-xs border border-purple-400/30">${l}</span>`).join('');
-
-            detailBox.classList.remove('hidden');
-        }
-
-        // เริ่มต้นระบบเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
-        window.onload = function () {
-            loadSavedData();
-        };
-    </script>
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/graph.js"></script>
+    <script src="js/app.js"></script>
 </body>
-
 </html>
